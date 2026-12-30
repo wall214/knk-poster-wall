@@ -165,6 +165,21 @@ for tag, spec in discs_spec.items():
         link_or_copy(bg_dir / f"slide_{i:02d}.jpg", sdir / "assets" / "bg" / f"slide_{i:02d}.jpg")
     for bn in ("Remix", "Tokuten", "SP"):
         link_or_copy(bonus_thumb_dir / f"{bn}.jpg", sdir / "assets" / "bonus" / f"{bn}.jpg")
+    # Native original menu film intros (B&W vertical-strip footage) for switchable homepage background
+    native_bg_dir = sdir / "assets" / "native_bg"
+    native_bg_dir.mkdir(parents=True, exist_ok=True)
+    native_bg = []
+    native_names = [f"EP{n:02d}" for n in spec["eps"] if n != 8] + (["SP"] if tag == "BD2" else [])
+    keep_native = {f"{nm}.mp4" for nm in native_names}
+    for old_f in native_bg_dir.glob("*.mp4"):
+        if old_f.name not in keep_native:
+            safe_unlink(old_f)
+    for nm in native_names:
+        src_mp4 = shared / "native_bg" / f"{nm}.mp4"
+        assert src_mp4.exists(), f"missing native bg clip {src_mp4}"
+        link_or_copy(src_mp4, native_bg_dir / f"{nm}.mp4")
+        lbl = f"SP 特别碟原生片头" if nm == "SP" else f"第{int(nm[2:]):02d}章 原生片头"
+        native_bg.append({"id": nm, "label": lbl, "src": f"assets/native_bg/{nm}.mp4"})
 
     items = []
     for n in spec["eps"]:
@@ -208,7 +223,7 @@ for tag, spec in discs_spec.items():
     menu_data = {
         "tag": tag, "tagLabel": spec["tag_label"], "label": spec["label"],
         "slideshow": [f"assets/bg/slide_{i:02d}.jpg" for i in range(1, 7)],
-        "items": items, "bonus": bonus, "autoBgWhenSelected": False
+        "items": items, "bonus": bonus, "nativeBg": native_bg, "autoBgWhenSelected": False
     }
 
     gallery_items = []
@@ -259,7 +274,9 @@ for tag, spec in discs_spec.items():
   分段播放：按片长分为六段，自动定位当前选中光盘，可从任意段落直接起播。
   设定：切换「简体字幕 / 繁日字幕」与「菜单音乐」开关，立即生效并记忆。
   特别收录：特别影像（附赠粘土短片、BD2 另含 Remix / 特典映像 / SP 菜单影像）、各集正片预览与菜单影像、71 张原画扫图画廊。
-- 键盘快捷键：左右方向键切换光盘（未选中时按右方向键从第一章开始，左方向键从最后一章开始），数字键 1-{len(spec['eps'])} 直接选集，Esc 返回光盘阵列/关闭弹窗。
+- 主页背景相互切换：点击右上角「背景：剪辑PV / 背景：原生片头」按钮（或按键盘 B 键），可在「正片 PV 剪辑背景」与
+  「原盘原生黑白胶片片头背景」（本盘各集原版菜单影像轮播）之间随时切换，选择会被记忆。
+- 键盘快捷键：左右方向键切换光盘（未选中时按右方向键从第一章开始，左方向键从最后一章开始），数字键 1-{len(spec['eps'])} 直接选集，B 切换主页背景，Esc 返回光盘阵列/关闭弹窗。
 - 播放器操作：鼠标移到底部会出现 uosc 进度条（支持拖动定位、缩略图预览、暂停、上下集、音量、全屏等按钮），
   在画面上点击鼠标右键可打开菜单切换滤镜/着色器/字幕轨/音轨；键盘 ←/→ 快退/快进 15 秒（Shift+←/→ 60 秒），
   空格暂停/继续，F 切换全屏/窗口；按 Esc、Q 或关闭播放器窗口即可退出并自动回到海报墙。

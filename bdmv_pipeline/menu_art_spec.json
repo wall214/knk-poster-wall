@@ -20,7 +20,7 @@
           "left": "main_bd1_disc_5",
           "right": "main_bd1_disc_2",
           "up": "main_bd1_disc_1",
-          "down": "main_bd1_disc_1"
+          "down": "main_bd1_extras_btn"
         }
       },
       {
@@ -41,7 +41,7 @@
           "left": "main_bd1_disc_1",
           "right": "main_bd1_disc_3",
           "up": "main_bd1_disc_2",
-          "down": "main_bd1_disc_2"
+          "down": "main_bd1_extras_btn"
         }
       },
       {
@@ -62,7 +62,7 @@
           "left": "main_bd1_disc_2",
           "right": "main_bd1_disc_4",
           "up": "main_bd1_disc_3",
-          "down": "main_bd1_disc_3"
+          "down": "main_bd1_extras_btn"
         }
       },
       {
@@ -83,7 +83,7 @@
           "left": "main_bd1_disc_3",
           "right": "main_bd1_disc_5",
           "up": "main_bd1_disc_4",
-          "down": "main_bd1_disc_4"
+          "down": "main_bd1_extras_btn"
         }
       },
       {
@@ -104,7 +104,28 @@
           "left": "main_bd1_disc_4",
           "right": "main_bd1_disc_1",
           "up": "main_bd1_disc_5",
-          "down": "main_bd1_disc_5"
+          "down": "main_bd1_extras_btn"
+        }
+      },
+      {
+        "id": "main_bd1_extras_btn",
+        "kind": "nav",
+        "position": [
+          820,
+          902
+        ],
+        "size": [
+          280,
+          6
+        ],
+        "target": "extras_menu",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "main_bd1_disc_3",
+          "down": "main_bd1_disc_1",
+          "left": "main_bd1_disc_1",
+          "right": "main_bd1_disc_5"
         }
       }
     ]
@@ -1706,7 +1727,7 @@
           280,
           6
         ],
-        "target": "extras_menu",
+        "target": "extras_bd2_1",
         "film_key": null,
         "content_ref": null,
         "dpad": {
@@ -2634,66 +2655,543 @@
     "image": "F:\\空之境界_BDMV主机版\\menu_art\\extras_menu.png",
     "buttons": [
       {
-        "id": "extras_play_remix",
+        "id": "extras_menu_play_1",
         "kind": "nav",
         "position": [
-          220,
-          412
+          170,
+          356
         ],
         "size": [
-          700,
+          960,
           6
         ],
-        "target": "FILM:REMIX",
+        "target": "FILM:MENU01",
         "film_key": null,
         "content_ref": null,
         "dpad": {
-          "up": "extras_back_main",
-          "down": "extras_play_tokuten",
-          "left": "extras_play_remix",
-          "right": "extras_play_remix"
+          "up": "extras_menu_play_5",
+          "down": "extras_menu_play_2",
+          "left": "extras_menu_play_1",
+          "right": "extras_menu_play_1"
         }
       },
       {
-        "id": "extras_play_tokuten",
+        "id": "extras_menu_play_2",
         "kind": "nav",
         "position": [
-          220,
-          600
+          170,
+          460
         ],
         "size": [
-          700,
+          960,
           6
         ],
-        "target": "FILM:TOKUTEN",
+        "target": "FILM:MENU02",
         "film_key": null,
         "content_ref": null,
         "dpad": {
-          "up": "extras_play_remix",
-          "down": "extras_back_main",
-          "left": "extras_play_tokuten",
-          "right": "extras_play_tokuten"
+          "up": "extras_menu_play_1",
+          "down": "extras_menu_play_3",
+          "left": "extras_menu_play_2",
+          "right": "extras_menu_play_2"
         }
       },
       {
-        "id": "extras_back_main",
+        "id": "extras_menu_play_3",
         "kind": "nav",
         "position": [
-          220,
-          798
+          170,
+          564
         ],
         "size": [
-          460,
+          960,
+          6
+        ],
+        "target": "FILM:MENU03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_play_2",
+          "down": "extras_menu_play_4",
+          "left": "extras_menu_play_3",
+          "right": "extras_menu_play_3"
+        }
+      },
+      {
+        "id": "extras_menu_play_4",
+        "kind": "nav",
+        "position": [
+          170,
+          668
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MENU04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_play_3",
+          "down": "extras_menu_play_5",
+          "left": "extras_menu_play_4",
+          "right": "extras_menu_play_4"
+        }
+      },
+      {
+        "id": "extras_menu_play_5",
+        "kind": "nav",
+        "position": [
+          170,
+          772
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MENU05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_play_4",
+          "down": "extras_menu_next_btn",
+          "left": "extras_menu_play_5",
+          "right": "extras_menu_play_5"
+        }
+      },
+      {
+        "id": "extras_menu_home_btn",
+        "kind": "nav",
+        "position": [
+          300,
+          898
+        ],
+        "size": [
+          360,
           6
         ],
         "target": "MAIN",
         "film_key": null,
         "content_ref": null,
         "dpad": {
-          "up": "extras_play_tokuten",
-          "down": "extras_play_remix",
-          "left": "extras_back_main",
-          "right": "extras_back_main"
+          "left": "extras_menu_home_btn",
+          "right": "extras_menu_next_btn",
+          "up": "extras_menu_play_5",
+          "down": "extras_menu_home_btn"
+        }
+      },
+      {
+        "id": "extras_menu_next_btn",
+        "kind": "nav",
+        "position": [
+          1000,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "extras_menu_2",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_menu_home_btn",
+          "right": "extras_menu_next_btn",
+          "up": "extras_menu_play_5",
+          "down": "extras_menu_next_btn"
+        }
+      }
+    ]
+  },
+  "extras_menu_2": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\extras_menu_2.png",
+    "buttons": [
+      {
+        "id": "extras_menu_2_play_1",
+        "kind": "nav",
+        "position": [
+          170,
+          356
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER01",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_2_play_5",
+          "down": "extras_menu_2_play_2",
+          "left": "extras_menu_2_play_1",
+          "right": "extras_menu_2_play_1"
+        }
+      },
+      {
+        "id": "extras_menu_2_play_2",
+        "kind": "nav",
+        "position": [
+          170,
+          460
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER02",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_2_play_1",
+          "down": "extras_menu_2_play_3",
+          "left": "extras_menu_2_play_2",
+          "right": "extras_menu_2_play_2"
+        }
+      },
+      {
+        "id": "extras_menu_2_play_3",
+        "kind": "nav",
+        "position": [
+          170,
+          564
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_2_play_2",
+          "down": "extras_menu_2_play_4",
+          "left": "extras_menu_2_play_3",
+          "right": "extras_menu_2_play_3"
+        }
+      },
+      {
+        "id": "extras_menu_2_play_4",
+        "kind": "nav",
+        "position": [
+          170,
+          668
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_2_play_3",
+          "down": "extras_menu_2_play_5",
+          "left": "extras_menu_2_play_4",
+          "right": "extras_menu_2_play_4"
+        }
+      },
+      {
+        "id": "extras_menu_2_play_5",
+        "kind": "nav",
+        "position": [
+          170,
+          772
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_menu_2_play_4",
+          "down": "extras_menu_2_home_btn",
+          "left": "extras_menu_2_play_5",
+          "right": "extras_menu_2_play_5"
+        }
+      },
+      {
+        "id": "extras_menu_2_prev_btn",
+        "kind": "nav",
+        "position": [
+          300,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "extras_menu",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_menu_2_prev_btn",
+          "right": "extras_menu_2_home_btn",
+          "up": "extras_menu_2_play_5",
+          "down": "extras_menu_2_prev_btn"
+        }
+      },
+      {
+        "id": "extras_menu_2_home_btn",
+        "kind": "nav",
+        "position": [
+          1000,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_menu_2_prev_btn",
+          "right": "extras_menu_2_home_btn",
+          "up": "extras_menu_2_play_5",
+          "down": "extras_menu_2_home_btn"
+        }
+      }
+    ]
+  },
+  "extras_bd2_1": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\extras_bd2_1.png",
+    "buttons": [
+      {
+        "id": "extras_bd2_1_play_1",
+        "kind": "nav",
+        "position": [
+          170,
+          356
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:REMIX",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_1_play_5",
+          "down": "extras_bd2_1_play_2",
+          "left": "extras_bd2_1_play_1",
+          "right": "extras_bd2_1_play_1"
+        }
+      },
+      {
+        "id": "extras_bd2_1_play_2",
+        "kind": "nav",
+        "position": [
+          170,
+          460
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:TOKUTEN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_1_play_1",
+          "down": "extras_bd2_1_play_3",
+          "left": "extras_bd2_1_play_2",
+          "right": "extras_bd2_1_play_2"
+        }
+      },
+      {
+        "id": "extras_bd2_1_play_3",
+        "kind": "nav",
+        "position": [
+          170,
+          564
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:SPMENU",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_1_play_2",
+          "down": "extras_bd2_1_play_4",
+          "left": "extras_bd2_1_play_3",
+          "right": "extras_bd2_1_play_3"
+        }
+      },
+      {
+        "id": "extras_bd2_1_play_4",
+        "kind": "nav",
+        "position": [
+          170,
+          668
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_1_play_3",
+          "down": "extras_bd2_1_play_5",
+          "left": "extras_bd2_1_play_4",
+          "right": "extras_bd2_1_play_4"
+        }
+      },
+      {
+        "id": "extras_bd2_1_play_5",
+        "kind": "nav",
+        "position": [
+          170,
+          772
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MANNER07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_1_play_4",
+          "down": "extras_bd2_1_next_btn",
+          "left": "extras_bd2_1_play_5",
+          "right": "extras_bd2_1_play_5"
+        }
+      },
+      {
+        "id": "extras_bd2_1_home_btn",
+        "kind": "nav",
+        "position": [
+          300,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_bd2_1_home_btn",
+          "right": "extras_bd2_1_next_btn",
+          "up": "extras_bd2_1_play_5",
+          "down": "extras_bd2_1_home_btn"
+        }
+      },
+      {
+        "id": "extras_bd2_1_next_btn",
+        "kind": "nav",
+        "position": [
+          1000,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "extras_bd2_2",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_bd2_1_home_btn",
+          "right": "extras_bd2_1_next_btn",
+          "up": "extras_bd2_1_play_5",
+          "down": "extras_bd2_1_next_btn"
+        }
+      }
+    ]
+  },
+  "extras_bd2_2": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\extras_bd2_2.png",
+    "buttons": [
+      {
+        "id": "extras_bd2_2_play_1",
+        "kind": "nav",
+        "position": [
+          170,
+          356
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MENU06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_2_play_2",
+          "down": "extras_bd2_2_play_2",
+          "left": "extras_bd2_2_play_1",
+          "right": "extras_bd2_2_play_1"
+        }
+      },
+      {
+        "id": "extras_bd2_2_play_2",
+        "kind": "nav",
+        "position": [
+          170,
+          460
+        ],
+        "size": [
+          960,
+          6
+        ],
+        "target": "FILM:MENU07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_bd2_2_play_1",
+          "down": "extras_bd2_2_home_btn",
+          "left": "extras_bd2_2_play_2",
+          "right": "extras_bd2_2_play_2"
+        }
+      },
+      {
+        "id": "extras_bd2_2_prev_btn",
+        "kind": "nav",
+        "position": [
+          300,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "extras_bd2_1",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_bd2_2_prev_btn",
+          "right": "extras_bd2_2_home_btn",
+          "up": "extras_bd2_2_play_2",
+          "down": "extras_bd2_2_prev_btn"
+        }
+      },
+      {
+        "id": "extras_bd2_2_home_btn",
+        "kind": "nav",
+        "position": [
+          1000,
+          898
+        ],
+        "size": [
+          360,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "extras_bd2_2_prev_btn",
+          "right": "extras_bd2_2_home_btn",
+          "up": "extras_bd2_2_play_2",
+          "down": "extras_bd2_2_home_btn"
         }
       }
     ]

@@ -3,8 +3,8 @@
   "ok": true,
   "disc_size_class": "bd25",
   "iso_path": "F:\\空之境界_BDMV主机版\\BD1_OUT_FX\\KNK_BD1_MOVIE.iso",
-  "iso_bytes": 19967180800,
-  "iso_gb": 19.967,
+  "iso_bytes": 21242380288,
+  "iso_gb": 21.242,
   "bdmv_path": "F:\\空之境界_BDMV主机版\\BD1_OUT_FX\\BDMV",
   "simulator_ok": true,
   "scenarios_passed": [
@@ -12,6 +12,9 @@
     "play_ep_sc_sub",
     "segment3_jump",
     "tc_sub_switch",
-    "sub_off"
-  ]
+    "sub_off",
+    "bonus_play_and_return_main",
+    "v3_mounted_bgm_and_bonus_verify"
+  ],
+  "note": "ISO packaged via patched udf250_writer (multi-sector directories) from verified BD1_OUT_FX/BDMV tree; mounted G: verified FAILS=0"
 }

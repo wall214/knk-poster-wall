@@ -3,7 +3,14 @@
 本仓库包含两套方案的完整源码、菜单素材规格、构建脚本、测试脚本与交接文档（不含正片原盘与 20GB 级 ISO——GitHub 单文件上限 100MB，ISO 请在本地用脚本构建或从交接介质获取）。
 
 
-## 当前最终状态（2026-12-30 双版本完整还原）
+## 当前最终状态（2026-12-30 23:15 最新修复版）
+
+- **PC 版新增主页背景切换按钮**：右上角「背景：剪辑PV / 背景：原生片头」（快捷键 B），可在剪辑 PV 背景与原盘黑白胶片片头背景（原生 `menu/*.mkv` 转码 H.264 轮播）之间切换并记忆。
+- **BDMV 版修复主页音乐与特别收录**：主页默认 BGM 改用 SP 原生菜单主题原声（不再与 EP01 第一章音乐相同；所有菜单 BGM 精确 30s 对齐视频循环）；BD1 与 BD2 均设「特别收录」分页，补入各集原版片头影像、SP 菜单影像与剧场礼仪附赠粘土短片。
+- 当前四盘挂载：**PC BD1=E:、PC BD2=H:；BDMV FX BD1=G:、BDMV FX BD2=I:**。最新 ISO 哈希见 `docs/README_项目交接文档_PC版.md`。
+- BDMV ISO 打包使用 OpenBDAuth 的 UDF 写入器；当 clip 数超过 38 时需应用 `bdmv_pipeline/patches/udf250_writer_multiblock.patch`（多扇区目录支持），重新构建用 `pipeline/prepare_v3_assets.py`、`pipeline/build_v3_art.py` 与 `pipeline/build_disc.py`。
+
+### 历史状态记录（2026-12-30 双版本完整还原）
 
 - 本地 **PC 海报墙版 + BDMV 主机版两套均已还原并存**（PC 版由 12/29 权威源码重建，BDMV 版含 FX ISO 从回收站按元数据逐字节还原，详见 `docs/README_项目交接文档_PC版.md` 第 0 节）。
 - 旧状态备忘：本地仅保留 **PC 海报墙版**：`F:\BD海报墙_空之境界\`（含成品 ISO、盘目录、工具链、交接文档与交接包）与原始片源 `F:\空之境界\`；当前挂载盘 `E:`（BD1）、`G:`（BD2）均为 PC 版并已通过自检（`python tests/verify_pc.py` → FAILS=0）。
@@ -36,12 +43,12 @@
 
 | 版本 | 文件 | 字节数 | SHA256 |
 | --- | --- | --- | --- |
-| FX BD1 | `KNK_BD1_MOVIE.iso` | 19,967,180,800 | `4c19195f131df67535a4936d9a0fc6c1452c72bbe1e34389af7b900246a16387` |
-| FX BD2 | `KNK_BD2_MOVIE.iso` | 19,907,674,112 | `b4ac3f9ffb31e702ba82368199a45ef16b13feb7136352489008f06205e09155` |
+| FX BD1 | `KNK_BD1_MOVIE.iso` | 21,242,380,288 | `a418a3b2e411e72294960ae9bda3c3fa324d071c07f67a95fcec38a135a98837` |
+| FX BD2 | `KNK_BD2_MOVIE.iso` | 20,691,025,920 | `7b45f3ba785e2305fa926e0b31747973344e2a58b8e958f0ff1a977d7efb2a56` |
 
 PC 版成品 ISO（保留在本地 `F:\BD海报墙_空之境界\`，不在本次删除范围内）：
-- BD1 `空之境界_BD1.iso`：14,664,138,752 字节，SHA256 `EFF54F6D8F727CD88224EF936B2D55CDDE909B8A3B3342118268B59B91B7C472`
-- BD2 `空之境界_BD2.iso`：15,843,852,288 字节，SHA256 `130AD7D71429C538DB7C24478815AB94FF40A62BBE5ACE74AB720DBC5376306A`
+- BD1 `空之境界_BD1.iso`：15,604,645,888 字节，SHA256 `C84273AB63655F6994A2A75BC23F4A75D0F6F0AEF8EBBD7BF7BF0BE965D5C062`
+- BD2 `空之境界_BD2.iso`：16,410,542,080 字节，SHA256 `4951A424D80789202665E92B72F64B5B450152506F05383DAD5A895B3FB339F8`
 
 ## HDMV 标准蓝光菜单的硬限制（交接须知）
 

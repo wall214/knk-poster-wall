@@ -34,6 +34,13 @@ EP_INFO = {
 }
 DUR_SEC = {k: v[2] for k, v in EP_INFO.items()}
 
+# Bonus (特别收录) film titles (Manner shorts + native menu intros + SP menu)
+BONUS_NAMES = {f"MENU{n:02d}": f"原版片头 · {EP_INFO[n][0]}" for n in range(1, 8)}
+BONUS_NAMES["SPMENU"] = "SP 菜单动态影像 · Special Disc"
+BONUS_NAMES.update({f"MANNER{n:02d}": f"附赠短片 · 剧场礼仪 {n:02d}" for n in range(1, 8)})
+BD1_BONUS_FILMS = [f"MENU{n:02d}" for n in range(1, 6)] + [f"MANNER{n:02d}" for n in range(1, 6)]
+BD2_BONUS_FILMS = ["SPMENU", "MANNER06", "MANNER07", "MENU06", "MENU07"]
+
 # ================= Menu FX: 选中放大弹出 + 详情页 PV 动态背景 =================
 MENU_FX = os.environ.get("KNK_MENU_FX", "1") == "1"
 DISC_JPG_DIR = Path(r"F:\BD海报墙_空之境界\_shared_media\discs_jpg")
@@ -137,13 +144,13 @@ def build_and_export(disc: str, out_name: str = None):
     spec_all = json.loads((ROOT / "menu_art_spec.json").read_text(encoding="utf-8"))
 
     if is_bd1:
-        page_keys = ["main_bd1"] + [f"{p}_EP{ep:02d}" for ep in eps for p in ("detail", "seg")]
+        page_keys = ["main_bd1"] + [f"{p}_EP{ep:02d}" for ep in eps for p in ("detail", "seg")] + ["extras_menu", "extras_menu_2"]
         main_key = "main_bd1"
-        film_keys = [f"EP{ep:02d}" for ep in eps]
+        film_keys = [f"EP{ep:02d}" for ep in eps] + BD1_BONUS_FILMS
     else:
-        page_keys = ["main_bd2"] + [f"{p}_EP{ep:02d}" for ep in eps for p in ("detail", "seg")] + ["extras_menu"]
+        page_keys = ["main_bd2"] + [f"{p}_EP{ep:02d}" for ep in eps for p in ("detail", "seg")] + ["extras_bd2_1", "extras_bd2_2"]
         main_key = "main_bd2"
-        film_keys = [f"EP{ep:02d}" for ep in eps] + ["REMIX", "TOKUTEN"]
+        film_keys = [f"EP{ep:02d}" for ep in eps] + ["REMIX", "TOKUTEN"] + BD2_BONUS_FILMS
 
     # Verify inputs ready
     missing = []
@@ -202,8 +209,12 @@ def build_and_export(disc: str, out_name: str = None):
     extra_menu_names = {f"detail_EP{ep:02d}": f"{EP_INFO[ep][0]} 详情" for ep in eps}
     for ep in eps:
         extra_menu_names[f"seg_EP{ep:02d}"] = f"{EP_INFO[ep][0]} 分段"
-    if not is_bd1:
-        extra_menu_names["extras_menu"] = "特别收录"
+    if is_bd1:
+        extra_menu_names["extras_menu"] = "特别收录 1"
+        extra_menu_names["extras_menu_2"] = "特别收录 2"
+    else:
+        extra_menu_names["extras_bd2_1"] = "特别收录 1"
+        extra_menu_names["extras_bd2_2"] = "特别收录 2"
 
     for idx, pk in enumerate(page_keys):
         if pk == main_key:
@@ -218,7 +229,12 @@ def build_and_export(disc: str, out_name: str = None):
             f = g.films[0]
         else:
             f = add_film(g, fk, (600.0, 300.0 + idx * 260.0))
-        f.name = fk if not fk.startswith("EP") else f"{int(fk[2:]):02d} {EP_INFO[int(fk[2:])][0]}"
+        if fk.startswith("EP"):
+            f.name = f"{int(fk[2:]):02d} {EP_INFO[int(fk[2:])][0]}"
+        elif fk in BONUS_NAMES:
+            f.name = BONUS_NAMES[fk]
+        else:
+            f.name = fk
         f.video_base = str(MEDIA / f"{fk}.264")
         f.fps = 23.976
         f.audio_tracks = [Track(id="a_jpn", path=str(MEDIA / f"{fk}.ac3"), lang="jpn")]
@@ -269,7 +285,8 @@ def build_and_export(disc: str, out_name: str = None):
             epn = int(pk.split("EP")[1][:2])
             m.background.audio = str(AG / f"bgm_EP{epn:02d}_loop.ac3")
         else:
-            m.background.audio = str(AG / "bgm_default_loop.ac3")
+            # Main page & extras pages use the native SP theme menu track (NOT EP01 chapter music)
+            m.background.audio = str(AG / "bgm_main_sp_loop.ac3")
 
         m.button_style.kind = STYLE_SHAPE
         m.button_style.shape = "line"
@@ -347,7 +364,7 @@ def build_and_export(disc: str, out_name: str = None):
     # 1. Simulator full exploration on exported BDMV folder
     print(f"[{disc.upper()}] Running bdsim explore on BDMV folder...", flush=True)
     d = load_disc(str(out_dir))
-    rep = explore(d, tv_3d=False)
+    rep = explore(d, tv_3d=False, max_states=200000)
     report_txt = format_report(d, [rep])
     (out_dir / "simulate_report.txt").write_text(report_txt, encoding="utf-8")
     print(report_txt[-1500:], flush=True)
@@ -428,6 +445,23 @@ def build_and_export(disc: str, out_name: str = None):
     assert not (pg_stream & 0x80000000), f"expected subtitles OFF, got {hex(pg_stream)}"
     print(f"[{disc.upper()}] Scenario 5 passed: subtitle OFF -> PG_STREAM={hex(pg_stream)}")
 
+    # Scenario 6: main extras button -> bonus page 1 -> first bonus film plays -> end returns to main menu
+    p = Player(d)
+    p.insert_disc()
+    main_pl_id = p.playlist_id
+    ex_btn_spec = next(b for b in spec_all[main_key]["buttons"] if (b.get("target") or "").startswith("extras"))
+    bex = find_button_id(p, p.current_page(), *ex_btn_spec["position"])
+    p.activate_button(bex)
+    assert p.state == STATE_MENU, f"expected extras menu, got {p.state}"
+    ex_pk = ex_btn_spec["target"]
+    first_play_b = next(b for b in spec_all[ex_pk]["buttons"] if (b.get("target") or "").startswith("FILM:"))
+    bpl = find_button_id(p, p.current_page(), *first_play_b["position"])
+    p.activate_button(bpl)
+    assert p.state == STATE_FILM, f"expected bonus film playing, got {p.state}"
+    p.playlist_end()
+    assert p.state == STATE_MENU and p.playlist_id == main_pl_id, f"expected return to main menu PL {main_pl_id}, got state={p.state} pl={p.playlist_id}"
+    print(f"[{disc.upper()}] Scenario 6 passed: bonus entry -> {first_play_b['target']} plays and end returns to main menu PL {p.playlist_id}")
+
     iso_path = out_dir / f"{project_name}.iso"
     assert iso_path.exists() and iso_path.stat().st_size > 50_000_000, f"ISO missing or too small: {iso_path}"
     bdmv_path = out_dir / "BDMV"
@@ -436,7 +470,7 @@ def build_and_export(disc: str, out_name: str = None):
         "disc": disc.upper(), "ok": True, "disc_size_class": disc_size,
         "iso_path": str(iso_path), "iso_bytes": iso_path.stat().st_size, "iso_gb": round(iso_path.stat().st_size / 1e9, 3),
         "bdmv_path": str(bdmv_path), "simulator_ok": True,
-        "scenarios_passed": ["insert_menu", "play_ep_sc_sub", "segment3_jump", "tc_sub_switch", "sub_off"],
+        "scenarios_passed": ["insert_menu", "play_ep_sc_sub", "segment3_jump", "tc_sub_switch", "sub_off", "bonus_play_and_return_main"],
     }
     (out_dir / "build_result.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[{disc.upper()}] ALL BDMV BUILD & VERIFICATION PASSED: ISO={summary['iso_gb']} GB", flush=True)

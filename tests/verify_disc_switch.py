@@ -4,7 +4,7 @@ import sys, os, time, tempfile
 sys.path.insert(0, r'C:\Users\熊天宇\WorkBuddy\2026-12-29-21-56-37\native_test')
 import test_v3_features as t3
 
-PC = r'F:\BD海报墙_空之境界'
+PC = os.environ.get('KNK_PC_ROOT', r'F:\BD海报墙_空之境界')
 OUT = r'C:\Users\熊天宇\WorkBuddy\2026-12-29-21-56-37\native_test'
 
 RECTS_JS = '''(() => {
@@ -26,7 +26,7 @@ def overlap(a, b):
 
 fails = 0
 for tag, port, eps in [('BD1', 9251, ['EP01','EP02','EP03','EP04','EP05']), ('BD2', 9252, ['EP06','EP07','EP08'])]:
-    disc_dir = os.path.join(PC, tag)
+    disc_dir = os.environ.get('KNK_' + tag + '_ROOT', os.path.join(PC, tag))
     prof = os.path.join(tempfile.gettempdir(), f'knk_switch_{tag}_{int(time.time())}')
     p = ws = bws = None
     try:

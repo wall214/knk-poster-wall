@@ -228,6 +228,7 @@ body.has-selection .quick-eps{display:flex}
     <div class="disc-tag" id="discTag">__DISC_TAG__</div>
     <div class="bgm-tag" id="bgmNowTag" title="当前菜单背景音乐">♪ 菜单主题配乐</div>
     <label class="bgm-vol" id="bgmVolBox" title="菜单音乐音量调节"><span>音量</span><input type="range" id="bgmVolSlider" min="0" max="100" value="85"><span id="bgmVolVal">85%</span></label>
+    <button class="top-btn" id="bgModeBtn" title="切换主页背景：剪辑 PV / 原生黑白片头（快捷键 B）"><span id="bgModeText">背景：剪辑PV</span></button>
     <button class="top-btn" id="topSubBtn" title="切换字幕"><span id="topSubText">字幕：简体</span></button>
     <button class="top-btn" id="fsBtn"><span>全屏</span></button>
   </div>
@@ -339,13 +340,41 @@ const fmtDur = sec => { const m=Math.round(sec/60); return m>=60 ? Math.floor(m/
 
 function showToast(msg, ms=3800){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),ms); }
 
-/* Background: homepage plays continuous movie footage (crossfading video montage, no static PPT slideshow) */
+/* Background: homepage plays continuous video (switchable: edited PV montage <-> native B&W film intro) */
 const HOME_CLIPS = MENU.items.map(i => i.pv).filter(Boolean);
+let bgMode = (localStorage.getItem('knk_home_bg_mode') === 'native' && (MENU.nativeBg || []).length) ? 'native' : 'pv';
 let homeIdx = 0, homeFront = 'A', homeTimer = null, homeRunning = false, homeSwitching = false;
+function activeHomeClips(){
+  if(bgMode==='native') return (MENU.nativeBg || []).map(o => o.src).filter(Boolean);
+  return HOME_CLIPS;
+}
+function syncBgModeUI(){
+  const t = $('#bgModeText'); if(t) t.textContent = bgMode==='native' ? '背景：原生片头' : '背景：剪辑PV';
+  const b = $('#bgModeBtn'); if(b) b.classList.toggle('active', bgMode==='native');
+}
+function setHomeBgMode(next, silent){
+  const clips = (next==='native' && (MENU.nativeBg || []).length) ? 'native' : 'pv';
+  bgMode = clips;
+  localStorage.setItem('knk_home_bg_mode', bgMode);
+  homeIdx = 0;
+  syncBgModeUI();
+  const curList = activeHomeClips();
+  if(homeRunning && curList.length){
+    const curV = homeSlotVideo(homeFront);
+    const expected = encodeURI(curList[0]);
+    if(curV.getAttribute('src') !== expected){
+      homeFront = homeFront==='A' ? 'B' : 'A';
+      loadAndPlayHome(homeFront, 0, false);
+    }
+  }
+  if(!silent) showToast(bgMode==='native' ? '主页背景已切换为：原生黑白片头（B 键可切回）' : '主页背景已切换为：剪辑 PV 背景（B 键可切换）');
+}
 function homeSlotVideo(front){ return $(front==='A' ? '#homeVidA' : '#homeVidB'); }
 function loadAndPlayHome(front, clipIdx, immediate){
+  const clips = activeHomeClips();
+  if(!clips.length) return;
   const v = homeSlotVideo(front), other = homeSlotVideo(front==='A'?'B':'A');
-  const src = encodeURI(HOME_CLIPS[clipIdx]);
+  const src = encodeURI(clips[clipIdx % clips.length]);
   if(v.getAttribute('src') !== src){ try{ v.src = src; v.currentTime = 0; }catch(e){ v.src = src; } }
   v.muted = true; v.loop = true;
   const p = v.play(); if(p) p.catch(()=>{});
@@ -356,13 +385,15 @@ function loadAndPlayHome(front, clipIdx, immediate){
 }
 function tickHome(){
   try{
-    if(!homeRunning || mode!=='grid' || embedPlaying || $('#pvModal').classList.contains('open')) return;
+    const clips = activeHomeClips();
+    if(!homeRunning || mode!=='grid' || embedPlaying || $('#pvModal').classList.contains('open') || !clips.length) return;
     const v = homeSlotVideo(homeFront);
     if(!v.getAttribute('src')){ loadAndPlayHome(homeFront, homeIdx, true); return; }
     if(v.paused){ v.play().catch(()=>{}); }
-    if(!homeSwitching && v.duration && v.currentTime >= Math.min(v.duration - 5, 52)){
+    const cutAfter = bgMode==='native' ? 65 : 52;
+    if(!homeSwitching && v.duration && v.currentTime >= Math.min(v.duration - 5, cutAfter)){
       homeSwitching = true;
-      homeIdx = (homeIdx + 1) % HOME_CLIPS.length;
+      homeIdx = (homeIdx + 1) % clips.length;
       homeFront = homeFront==='A' ? 'B' : 'A';
       loadAndPlayHome(homeFront, homeIdx, false);
       setTimeout(()=>{ homeSwitching = false; }, 3000);
@@ -372,10 +403,13 @@ function tickHome(){
 function startHomeVideos(){
   homeRunning = true;
   clearInterval(homeTimer);
-  if(!HOME_CLIPS.length) return;
+  const clips = activeHomeClips();
+  if(!clips.length) return;
   const poster=$('#bgA'); if(poster && SLIDESHOW.length) poster.style.backgroundImage=`url("${encodeURI(SLIDESHOW[homeIdx % SLIDESHOW.length])}")`;
   const v = homeSlotVideo(homeFront);
-  if(!v.getAttribute('src')) loadAndPlayHome(homeFront, homeIdx, true);
+  if(!v.getAttribute('src') || clips.map(s=>encodeURI(s)).indexOf(v.getAttribute('src'))===-1){
+    loadAndPlayHome(homeFront, homeIdx, true);
+  }
   else if(!embedPlaying){ const p=v.play(); if(p) p.catch(()=>{}); v.classList.add('visible'); }
   homeTimer = setInterval(tickHome, 1000);
 }
@@ -781,6 +815,7 @@ $('#btnMenuClip').onclick=()=>{ if(currentItem) apiPlay({file:currentItem.menu||
 $('#btnBackGrid').onclick=backToGrid;
 $('#inlineSubToggle').onclick=toggleSub;
 $('#topSubBtn').onclick=toggleSub;
+$('#bgModeBtn').onclick=()=>{ setHomeBgMode(bgMode==='native'?'pv':'native'); };
 $('#fsBtn').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else document.documentElement.requestFullscreen().catch(()=>{}); };
 
 window.addEventListener('keydown',e=>{
@@ -799,11 +834,12 @@ window.addEventListener('keydown',e=>{
     if(!selectedId){ selectDisc(MENU.items[dir===1?0:MENU.items.length-1].id); }
     else { const idx=(MENU.items.findIndex(i=>i.id===selectedId)+dir+MENU.items.length)%MENU.items.length; selectDisc(MENU.items[idx].id); }
   }
+  if(e.key==='b'||e.key==='B'){ setHomeBgMode(bgMode==='native'?'pv':'native'); return; }
   const num=parseInt(e.key,10); if(num>=1&&num<=MENU.items.length) selectDisc(MENU.items[num-1].id);
 });
 
 setInterval(()=>{ fetch('/api/ping').catch(()=>{}); },12000);
-initBackgrounds(); buildDiscs(); refreshSubUI();
+syncBgModeUI(); initBackgrounds(); buildDiscs(); refreshSubUI();
 </script>
 </body>
 </html>

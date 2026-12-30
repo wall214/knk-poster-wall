@@ -4,8 +4,8 @@
 
 1. **昨天（12/29）的两套成品现在都已完整还原，且本地两版并存：**
    - **PC 海报墙版（主维护版）**：`F:\BD海报墙_空之境界\`。18:25–18:56 那次有问题的重建已彻底推翻：删除其 ISO 与暂存生成物，从昨天归档的权威源码（`MenuHost.cs` / `menu_template.html` / `deploy_final.py` 与 `menu_host.exe` SHA256 `092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`）重新 `deploy_final.py` + `rebuild_iso_fixed.ps1` 生成两张纯 UDF ISO。
-     - 新 BD1 ISO：14,664,138,752 字节，SHA256 `3DA00CFBE50269A82F4E0A3157C980418D2BD9EDE36994C53B4EE781C9FEB7FF`
-     - 新 BD2 ISO：15,843,852,288 字节，SHA256 `B3A2D1A5A069298847B4C92FF2415555F4D856DC7CBF73D8E6FBF00F23B627E5`
+     - 新 BD1 ISO：15,604,645,888 字节，SHA256 `C84273AB63655F6994A2A75BC23F4A75D0F6F0AEF8EBBD7BF7BF0BE965D5C062`
+     - 新 BD2 ISO：16,410,542,080 字节，SHA256 `4951A424D80789202665E92B72F64B5B450152506F05383DAD5A895B3FB339F8`
      - 实机挂载运行态验证全过：`debug_pc_mount_runtime.py`（BD1、BD2 external-mpv 全过，含 BD2 退出后 BGM 正确恢复 EP08.mp3——有问题的重建版此前停在了 EP07.mp3）；内置 uosc 分支 `env_mode='builtin'` 全过（F2 开启 FSRCNNX、hwdec=d3d11va、快进 +18.44s、ESC 恢复）。
      - 当前挂载盘符（以 `KNOKAI_TAG.txt` 为准）：**PC BD1 = E:，PC BD2 = H:；BDMV FX BD1 = G:，BDMV FX BD2 = I:**（四盘同时挂载）（Windows 挂载管理器按 ISO 记忆分配；与之前 E:/G: 不同属正常）。
    - **BDMV 主机蓝光版（含 FX 增强）**：`F:\空之境界_BDMV主机版\`。从回收站按 `$I` 元数据精确还原 4,256 个文件（163.58 GB）以及 `%APPDATA%\Kodi` 用户缓存，两张 FX ISO 的 SHA256 与还原前记录**逐字节一致**：
@@ -21,8 +21,32 @@
    - 重打 ISO：`Set-ExecutionPolicy -Scope Process Bypass -Force; & 'F:\BD海报墙_空之境界\rebuild_iso_fixed.ps1'`（后台运行，约 10 分钟；勿同时跑 40GB 哈希校验以免磁盘争用拖慢到 20 分钟）
    - BDMV 菜单查看：挂载 `BD1_OUT_FX\KNK_BD1_MOVIE.iso` 后运行 `启动_Kodi_蓝光菜单.bat`（URL 中盘符冒号须转义为 `%3A`）。
 
----
+### 主页背景切换按钮 + BDMV 音乐与特别收录补全（2026-12-30 23:15 已进新 ISO，四盘挂载实测全过）
 
+**PC 海报墙版**
+- 新增右上角按钮 **「背景：剪辑PV / 背景：原生片头」**（与音量、字幕、全屏同排），也可按键盘 **B 键** 一键切换。
+- 「原生片头」即原盘 `menu/*.mkv` 的**黑白竖条胶片分格片头影像**，已转为网页可播的 H.264 8-bit mp4（`_shared_media/native_bg/` 硬链接进各盘 `assets/native_bg/`）：BD1 轮播 EP01–05 原生片头，BD2 轮播 EP06–07 + SP 原生片头（第 08 章原盘无独立菜单片，SP 不重复计入）。每段约 65 秒交叉叠化轮播。
+- 选择写入 `localStorage.knk_home_bg_mode` 记忆；进入集详情或 `backToGrid()` 返回后保持所选模式。
+- 新 PC ISO（UDF 2.50，`menu_host.exe` 哈希未变）：
+  - BD1：`15,604,645,888` 字节，SHA256 `C84273AB63655F6994A2A75BC23F4A75D0F6F0AEF8EBBD7BF7BF0BE965D5C062`（当前挂载 **E:**）
+  - BD2：`16,410,542,080` 字节，SHA256 `4951A424D80789202665E92B72F64B5B450152506F05383DAD5A895B3FB339F8`（当前挂载 **H:**）
+
+**BDMV 主机蓝光版**
+1. **主页 BGM 不再等于第一章**：根因是 `_shared_media/bgm.mp3` 之前被覆盖成了 EP01 原声，导致 BDMV 的 `bgm_default_loop.ac3` 就是 EP01 曲（进第一章/退回主页听到的都是同一首）。
+   - 现主页默认曲改用 **SP 特别碟原生菜单主题原声**（`bgm_main_sp_loop.ac3`），与 EP01 波形相关性仅 0.03。
+   - 所有菜单循环 BGM 统一重制为**精确 30.0 秒**（匹配 30 秒菜单背景视频流长度，首尾 0.5s 淡入 + 1.6s 淡出，消除旧版 60s 音频被 30s 截断造成的循环爆音/硬切）。
+   - 详情页与分段页使用该集专属原声 `bgm_EPxx_loop.ac3`，退回主页即切回 SP 主题原声。
+2. **特别收录（Bonus）大幅补全**：两张盘主页都有「特别收录」入口（BD1 之前完全没有该入口，十字键按一下 DOWN 即可高亮进入）。
+   - **BD1**：第 1 页 `extras_menu` = EP01–05 原版片头/菜单动态影像（MENU01–05，含原生 5.1 原声）；第 2 页 `extras_menu_2` = 剧场礼仪粘土附赠短片 01–05（MANNER01–05）。共 10 部新增特典影片。
+   - **BD2**：第 1 页 `extras_bd2_1` = Remix（简/繁/日字幕）+ 特典映像 Tokuten + SP 菜单动态影像 + 剧场礼仪短片 06/07；第 2 页 `extras_bd2_2` = EP06/07 原版片头影像。保留原有 Remix 与特典，补齐原生片头与短片。
+   - 所有 bonus 影片转码为 BD 标准 H.264 High@4.1 + AC-3，播完自动返回海报墙主页。
+3. **工具链补丁**：因正片 + bonus 影片增多，菜单组与影片 clip 总数达 41，超出 OpenBDAuth `udf250_writer.py` 单扇区目录 38 项限制；已为其打上**多扇区目录支持补丁**（补丁 diff 存于仓库 `bdmv_pipeline/patches/udf250_writer_multiblock.patch`，本地 `_tools/OpenBDAuth-src/.../modules/udf250_writer.py` 已应用并留 `.bak_1sector` 备份）。挂载实测 CLIPINF/STREAM 41 个文件全部可见且 SHA256 与源一致。
+4. **新 BDMV ISO**（均可刻 BD-R 25GB）：
+   - BD1：`21,242,380,288` 字节，SHA256 `a418a3b2e411e72294960ae9bda3c3fa324d071c07f67a95fcec38a135a98837`（当前挂载 **G:**）
+   - BD2：`20,691,025,920` 字节，SHA256 `7b45f3ba785e2305fa926e0b31747973344e2a58b8e958f0ff1a977d7efb2a56`（当前挂载 **I:**）
+5. **实测结果**：`verify_v3_bdmv.py` 在挂载 G:/I: 上从真实 m2ts 提取音轨比对——主页与 SP 曲相关性 1.000、与 EP01 仅 0.045，详情页与对应集原声 1.000，返回主页 PL 恢复 0；所有 bonus 按钮起播全部成功，`FAILS = 0`；模拟器 15/15（BD1）、10/10（BD2）标题全可达，6 组场景全过；PC 挂载盘 `verify_disc_switch.py` 与 `verify_bg_mode_switch.py` 均 `FAILS = 0`。
+
+---
 
 ### 光盘切换重叠 bug 修复（2026-12-30 21:45 已进新 ISO）
 - 原因：`layoutDiscs()` 在选中模式下只更新当前选中光盘的 `left/top/width`，旧选中光盘仍停留在中心偏左大圆位置，新光盘也转过去，导致两张光盘叠在同一点一起转；另外旧光盘的 `_spinTimer` 未清会残留自转。
@@ -34,8 +58,8 @@
 
 把剧场版《空之境界》1–8 章蓝光（DBD-Raws 源）做成两张蓝光数据盘（纯 UDF 2.50 ISO）：
 
-- **BD1**：第 01–05 章，ISO 大小 **14,664,138,752** 字节，SHA256 `3DA00CFBE50269A82F4E0A3157C980418D2BD9EDE36994C53B4EE781C9FEB7FF`。
-- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **15,843,852,288** 字节，SHA256 `B3A2D1A5A069298847B4C92FF2415555F4D856DC7CBF73D8E6FBF00F23B627E5`。
+- **BD1**：第 01–05 章，ISO 大小 **15,604,645,888** 字节，SHA256 `C84273AB63655F6994A2A75BC23F4A75D0F6F0AEF8EBBD7BF7BF0BE965D5C062`。
+- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **16,410,542,080** 字节，SHA256 `4951A424D80789202665E92B72F64B5B450152506F05383DAD5A895B3FB339F8`。
 - 最新 `menu_host.exe` SHA256：`092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`（源码位于 `C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\MenuHost.cs`）。
 - 当前挂载盘符（以根目录 `KNOKAI_TAG.txt` 为准，重打包后会变）：**BD1 = E:，BD2 = H:**（挂载盘符由 Windows 按 ISO 记忆分配，以根目录 `KNOKAI_TAG.txt` 内容为准；当前均为 UDF）。
 
@@ -60,7 +84,7 @@
    - 这样 IDM 的 Edge 扩展和其他插件完全不加载，不会出现「下载该视频」浮标和插件弹窗。此外 HTML `<video>` 已加 `controlsList="nodownload"`，并对 `<video>` 禁用右键菜单，双保险防止下载入口。
 4. **主页动态视频背景与主题 UI（2026-12-29 晚用户反馈后修改）**
    - **主页像 PPT 的原因**：之前主页背景是 `assets/bg/slide_01..06.jpg` 六张正片静态截图，每 11 秒做一次透明淡入淡出（`slideTimer`），素材本身是正片截帧，但呈现形式是静态图片轮播，所以看起来像 PPT。
-   - **现在主页改成真实动态视频背景**：`#bgWrap` 新增 `homeVidA` / `homeVidB` 两层 `<video>`（静音播放），连续交叉播放本盘各集已有的 70 秒正片动态片段 `media/pv/EPxx.mp4`（播放约 52 秒或距结尾 5 秒时切下一条，2.8 秒平滑视频叠化；`tickHome` 每秒检查）。原来的静态图片只做启动瞬间的底衬（`#bgA`），不再定时切图。选中光盘时停掉主页视频、平滑切换到该集专属预览循环；返回光盘阵列恢复主页视频流。播放正片时主页与预览视频都会暂停，退出后恢复。
+   - **现在主页改成真实动态视频背景**：`#bgWrap` 新增 `homeVidA` / `homeVidB` 两层 `<video>`（静音播放），连续交叉播放本盘各集已有的 70 秒正片动态片段 `media/pv/EPxx.mp4`（播放约 52 秒或距结尾 5 秒时切下一条，2.8 秒平滑视频叠化；`tickHome` 每秒检查）。原来的静态图片只做启动瞬间的底衬（`#bgA`），不再定时切图。选中光盘时停掉主页视频、平滑切换到该集专属预览循环；返回光盘阵列恢复主页视频流。**（23:15 起主页支持「背景：剪辑PV / 背景：原生片头」按钮与 B 键切换原生黑白片头轮播，详见上文新节）**播放正片时主页与预览视频都会暂停，退出后恢复。
    - **底部祥云断线修复**：旧 SVG 有多处 `M` 断笔和超大 180px 空隙，且 `preserveAspectRatio="none"` 把云纹横向拉伸变形。新 `cloud-deco`（`viewBox="0 0 1200 52" preserveAspectRatio="xMidYMid meet"`）用一条连续贯通的底线 + `<use>` 精确镜像的对称祥云卷纹 + 中心**同心圆魔眼 + 螺旋纹章**（两层细金同心圆环包裹朱红螺旋曲线，**已去掉十字刻度与外圈准星线**，不会再被看成准星，呼应直死之魔眼圆环与《矛盾螺旋》），无任何断线。
    - **空之境界官方元素**：
      - 左上角印章升级为 BD 限定外盒（`Scans/Photo/Box/002.jpg`）和明信片右上角同款的 **「空 の / 境 界」2×2 方格字标**（`.seal-grid`）。
