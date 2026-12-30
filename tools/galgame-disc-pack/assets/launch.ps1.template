@@ -1,0 +1,149 @@
+param([switch]$SetupOnly, [string]$Exe = '__MAIN_EXE__')
+
+# ===== 本文件由 galgame-disc-pack 生成；改配置请改下面 CONFIG 块 =====
+$ErrorActionPreference = 'Stop'
+$src      = (Split-Path -Parent $MyInvocation.MyCommand.Path).TrimEnd('\')
+$srcRoot  = $src + '\'
+$docs     = [Environment]::GetFolderPath('MyDocuments')
+$gameName = '__GAME_NAME__'
+$mainExe  = $Exe
+$shim     = Join-Path $docs $gameName
+$marker   = Join-Path $shim '.source'
+$bigLimit = 20MB
+$bigDirs  = __BIG_DIRS__          # 整体做目录联接的大目录（素材包目录）
+$saveDirs = __SAVE_DIRS__         # 存档/配置目录：必须保持真实目录，不复制内容
+$verify   = __VERIFY_FILES__      # 启动前必须能访问的文件（相对游戏根目录）
+$skipNames = @('launch.ps1', 'local-launch.ps1.bak', '启动游戏.bat', '启动游戏.exe', 'autorun.inf', '光盘使用说明.txt')
+# ====================================================================
+
+function Fail([string]$msg) {
+    Write-Host "[失败] $msg" -ForegroundColor Red
+    exit 1
+}
+
+if (-not (Test-Path -LiteralPath (Join-Path $src $mainExe))) {
+    Fail "没找到游戏主程序 $mainExe，请把本启动器放在游戏目录内。"
+}
+
+Write-Host "游戏资源目录: $src"
+Write-Host "运行/存档目录: $shim"
+New-Item -ItemType Directory -Force -Path $shim | Out-Null
+
+$prevSrc = $null
+if (Test-Path -LiteralPath $marker) { $prevSrc = (Get-Content -LiteralPath $marker -Raw -Encoding UTF8).Trim() }
+
+$allFiles = @(Get-ChildItem -LiteralPath $srcRoot -Recurse -File -Force | Where-Object { $skipNames -notcontains $_.Name })
+
+# 1. 小文件按目录结构复制；已存在不覆盖（保护存档与设置）
+foreach ($f in $allFiles) {
+    if ($f.Length -ge $bigLimit) { continue }
+    $rel = $f.FullName.Substring($srcRoot.Length)
+    $top = ($rel -split '\\')[0]
+    if ($bigDirs -contains $top) { continue }
+    $inSave = $false
+    foreach ($sd in $saveDirs) { if ($rel.StartsWith($sd + '\')) { $inSave = $true } }
+    if ($inSave) { continue }
+    $dst = Join-Path $shim $rel
+    if (-not (Test-Path -LiteralPath $dst)) {
+        $dstDir = Split-Path -Parent $dst
+        if (-not (Test-Path -LiteralPath $dstDir)) { New-Item -ItemType Directory -Force -Path $dstDir | Out-Null }
+        Copy-Item -LiteralPath $f.FullName -Destination $dst -Force
+        Write-Host "复制: $rel"
+    }
+}
+
+# 2. 素材大目录整体做目录联接（不复制）
+foreach ($dn in $bigDirs) {
+    $resSrc = Join-Path $src $dn
+    $resDst = Join-Path $shim $dn
+    if (-not (Test-Path -LiteralPath $resSrc)) { continue }
+    $need = $true
+    if (Test-Path -LiteralPath $resDst) {
+        $it = Get-Item -LiteralPath $resDst -Force
+        if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            if ($it.Target -eq $resSrc -and $prevSrc -eq $src) { $need = $false }
+            else { [IO.Directory]::Delete($resDst, $false) }
+        } else {
+            Rename-Item -LiteralPath $resDst -NewName ($dn + '_原始备份_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+        }
+    }
+    if ($need) {
+        $eap = $ErrorActionPreference
+        $ErrorActionPreference = 'SilentlyContinue'
+        cmd /c mklink /J "`"$resDst`"" "`"$resSrc`"" 2>&1 | Out-Null
+        $ErrorActionPreference = $eap
+        if (Test-Path -LiteralPath $resDst) { Write-Host "已联接素材目录: $dn" -ForegroundColor Green }
+        else { Fail "素材目录 $dn 联接创建失败。" }
+    }
+}
+
+# 3. 单个大文件（>=20MB）用符号链接指向来源
+# 绝对禁止：对已整体联接的大目录内部的文件再建链接，路径会穿回源目录，把源文件覆盖成 0 字节自链接
+$rebuild = ($prevSrc -ne $src)
+foreach ($f in $allFiles) {
+    if ($f.Length -lt $bigLimit) { continue }
+    $rel = $f.FullName.Substring($srcRoot.Length)
+    if ($bigDirs -contains ($rel -split '\\')[0]) { continue }
+    $lnk = Join-Path $shim $rel
+    if (-not $rebuild -and (Test-Path -LiteralPath $lnk)) {
+        $it = Get-Item -LiteralPath $lnk -Force
+        if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+    }
+    $lnkDir = Split-Path -Parent $lnk
+    if (-not (Test-Path -LiteralPath $lnkDir)) { New-Item -ItemType Directory -Force -Path $lnkDir | Out-Null }
+    if (Test-Path -LiteralPath $lnk) {
+        $it = Get-Item -LiteralPath $lnk -Force
+        if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) { [IO.File]::Delete($lnk) }
+        else { Remove-Item -LiteralPath $lnk -Force }
+    }
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = 'SilentlyContinue'
+    cmd /c mklink "`"$lnk`"" "`"$($f.FullName)`"" 2>&1 | Out-Null
+    $ErrorActionPreference = $eap
+    if (-not (Test-Path -LiteralPath $lnk)) {
+        Fail "无法创建数据链接: $rel（请开启 Windows 开发者模式，或以管理员身份运行一次）"
+    }
+}
+
+# 4. 存档目录必须是运行目录里的真实文件夹（游戏只往这里写）
+foreach ($sd in $saveDirs) {
+    $saveDst = Join-Path $shim $sd
+    if (Test-Path -LiteralPath $saveDst) {
+        $it = Get-Item -LiteralPath $saveDst -Force
+        if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) { [IO.Directory]::Delete($saveDst, $false) }
+    }
+    if (-not (Test-Path -LiteralPath $saveDst)) { New-Item -ItemType Directory -Force -Path $saveDst | Out-Null }
+}
+
+# 5. 记录来源并校验关键文件
+[IO.File]::WriteAllText($marker, $src, [Text.UTF8Encoding]::new($true))
+foreach ($f in $verify) {
+    if (-not (Test-Path -LiteralPath (Join-Path $shim $f))) { Fail "无法访问 $f，请确认光盘已放入光驱或源文件完整。" }
+}
+
+Write-Host "运行环境就绪。存档目录: $shim" -ForegroundColor Green
+
+# 6. 首次运行生成桌面图标（以后直接双击桌面图标，光驱盘符变了会自动重建链接）
+$localPs1 = Join-Path $shim 'local-launch.ps1'
+if (Test-Path -LiteralPath $localPs1) {
+    try {
+        $deskLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) ($gameName + '.lnk')
+        $ws = New-Object -ComObject WScript.Shell
+        $sc = $ws.CreateShortcut($deskLnk)
+        $sc.TargetPath = "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe"
+        $sc.Arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + $localPs1 + '"'
+        $sc.WorkingDirectory = $shim
+        $sc.IconLocation = (Join-Path $shim 'game.ico') + ',0'
+        $sc.Description = $gameName
+        $sc.Save()
+        Write-Host "已创建桌面快捷方式: $gameName" -ForegroundColor Green
+    } catch {
+        Write-Host '桌面快捷方式创建失败（不影响游戏运行）' -ForegroundColor Yellow
+    }
+}
+
+if ($SetupOnly) { exit 0 }
+
+# 7. 从我的文档里的运行目录启动游戏
+Start-Process -FilePath (Join-Path $shim $mainExe) -WorkingDirectory $shim
+exit 0

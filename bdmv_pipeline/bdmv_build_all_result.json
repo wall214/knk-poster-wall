@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "results": {
+    "bd1": {
+      "disc": "BD1",
+      "ok": true,
+      "disc_size_class": "bd25",
+      "iso_path": "F:\\空之境界_BDMV主机版\\BD1_OUT\\KNK_BD1_MOVIE.iso",
+      "iso_bytes": 19936444416,
+      "iso_gb": 19.936,
+      "bdmv_path": "F:\\空之境界_BDMV主机版\\BD1_OUT\\BDMV",
+      "simulator_ok": true,
+      "scenarios_passed": [
+        "insert_menu",
+        "play_ep_sc_sub",
+        "segment3_jump",
+        "tc_sub_switch",
+        "sub_off"
+      ]
+    },
+    "bd2": {
+      "disc": "BD2",
+      "ok": true,
+      "disc_size_class": "bd25",
+      "iso_path": "F:\\空之境界_BDMV主机版\\BD2_OUT\\KNK_BD2_MOVIE.iso",
+      "iso_bytes": 19857604608,
+      "iso_gb": 19.858,
+      "bdmv_path": "F:\\空之境界_BDMV主机版\\BD2_OUT\\BDMV",
+      "simulator_ok": true,
+      "scenarios_passed": [
+        "insert_menu",
+        "play_ep_sc_sub",
+        "segment3_jump",
+        "tc_sub_switch",
+        "sub_off"
+      ]
+    }
+  }
+}

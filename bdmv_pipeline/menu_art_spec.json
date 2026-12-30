@@ -1,0 +1,2701 @@
+{
+  "main_bd1": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\main_bd1.png",
+    "buttons": [
+      {
+        "id": "main_bd1_disc_1",
+        "kind": "nav",
+        "position": [
+          272,
+          690
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP01",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd1_disc_5",
+          "right": "main_bd1_disc_2",
+          "up": "main_bd1_disc_1",
+          "down": "main_bd1_disc_1"
+        }
+      },
+      {
+        "id": "main_bd1_disc_2",
+        "kind": "nav",
+        "position": [
+          572,
+          690
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP02",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd1_disc_1",
+          "right": "main_bd1_disc_3",
+          "up": "main_bd1_disc_2",
+          "down": "main_bd1_disc_2"
+        }
+      },
+      {
+        "id": "main_bd1_disc_3",
+        "kind": "nav",
+        "position": [
+          872,
+          690
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd1_disc_2",
+          "right": "main_bd1_disc_4",
+          "up": "main_bd1_disc_3",
+          "down": "main_bd1_disc_3"
+        }
+      },
+      {
+        "id": "main_bd1_disc_4",
+        "kind": "nav",
+        "position": [
+          1172,
+          690
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd1_disc_3",
+          "right": "main_bd1_disc_5",
+          "up": "main_bd1_disc_4",
+          "down": "main_bd1_disc_4"
+        }
+      },
+      {
+        "id": "main_bd1_disc_5",
+        "kind": "nav",
+        "position": [
+          1472,
+          690
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd1_disc_4",
+          "right": "main_bd1_disc_1",
+          "up": "main_bd1_disc_5",
+          "down": "main_bd1_disc_5"
+        }
+      }
+    ]
+  },
+  "detail_EP01": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP01.png",
+    "buttons": [
+      {
+        "id": "detail_EP01_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP01",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP01_sub_sc",
+          "down": "detail_EP01_act_seg",
+          "left": "detail_EP01_act_play",
+          "right": "detail_EP01_act_play"
+        }
+      },
+      {
+        "id": "detail_EP01_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP01",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP01_act_play",
+          "down": "detail_EP01_act_back",
+          "left": "detail_EP01_act_seg",
+          "right": "detail_EP01_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP01_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP01_act_seg",
+          "down": "detail_EP01_sub_sc",
+          "left": "detail_EP01_act_back",
+          "right": "detail_EP01_act_back"
+        }
+      },
+      {
+        "id": "detail_EP01_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP01_act_back",
+          "down": "detail_EP01_act_play",
+          "left": "detail_EP01_sub_off",
+          "right": "detail_EP01_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP01_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP01_act_back",
+          "down": "detail_EP01_act_play",
+          "left": "detail_EP01_sub_sc",
+          "right": "detail_EP01_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP01_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP01_act_back",
+          "down": "detail_EP01_act_play",
+          "left": "detail_EP01_sub_tc",
+          "right": "detail_EP01_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP01_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP01_act_back",
+          "down": "detail_EP01_act_play",
+          "left": "detail_EP01_sub_jp",
+          "right": "detail_EP01_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP01": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP01.png",
+    "buttons": [
+      {
+        "id": "seg_EP01_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP01_s5",
+          "down": "seg_EP01_s3",
+          "left": "seg_EP01_s1",
+          "right": "seg_EP01_s2"
+        }
+      },
+      {
+        "id": "seg_EP01_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP01_s6",
+          "down": "seg_EP01_s4",
+          "left": "seg_EP01_s1",
+          "right": "seg_EP01_s2"
+        }
+      },
+      {
+        "id": "seg_EP01_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP01_s1",
+          "down": "seg_EP01_s5",
+          "left": "seg_EP01_s3",
+          "right": "seg_EP01_s4"
+        }
+      },
+      {
+        "id": "seg_EP01_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP01_s2",
+          "down": "seg_EP01_s6",
+          "left": "seg_EP01_s3",
+          "right": "seg_EP01_s4"
+        }
+      },
+      {
+        "id": "seg_EP01_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP01_s3",
+          "down": "seg_EP01_back",
+          "left": "seg_EP01_s5",
+          "right": "seg_EP01_s6"
+        }
+      },
+      {
+        "id": "seg_EP01_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP01",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP01_s4",
+          "down": "seg_EP01_back",
+          "left": "seg_EP01_s5",
+          "right": "seg_EP01_s6"
+        }
+      },
+      {
+        "id": "seg_EP01_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP01",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP01_s5",
+          "down": "seg_EP01_s1",
+          "left": "seg_EP01_s5",
+          "right": "seg_EP01_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP02": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP02.png",
+    "buttons": [
+      {
+        "id": "detail_EP02_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP02",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP02_sub_sc",
+          "down": "detail_EP02_act_seg",
+          "left": "detail_EP02_act_play",
+          "right": "detail_EP02_act_play"
+        }
+      },
+      {
+        "id": "detail_EP02_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP02",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP02_act_play",
+          "down": "detail_EP02_act_back",
+          "left": "detail_EP02_act_seg",
+          "right": "detail_EP02_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP02_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP02_act_seg",
+          "down": "detail_EP02_sub_sc",
+          "left": "detail_EP02_act_back",
+          "right": "detail_EP02_act_back"
+        }
+      },
+      {
+        "id": "detail_EP02_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP02_act_back",
+          "down": "detail_EP02_act_play",
+          "left": "detail_EP02_sub_off",
+          "right": "detail_EP02_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP02_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP02_act_back",
+          "down": "detail_EP02_act_play",
+          "left": "detail_EP02_sub_sc",
+          "right": "detail_EP02_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP02_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP02_act_back",
+          "down": "detail_EP02_act_play",
+          "left": "detail_EP02_sub_tc",
+          "right": "detail_EP02_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP02_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP02_act_back",
+          "down": "detail_EP02_act_play",
+          "left": "detail_EP02_sub_jp",
+          "right": "detail_EP02_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP02": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP02.png",
+    "buttons": [
+      {
+        "id": "seg_EP02_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP02_s5",
+          "down": "seg_EP02_s3",
+          "left": "seg_EP02_s1",
+          "right": "seg_EP02_s2"
+        }
+      },
+      {
+        "id": "seg_EP02_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP02_s6",
+          "down": "seg_EP02_s4",
+          "left": "seg_EP02_s1",
+          "right": "seg_EP02_s2"
+        }
+      },
+      {
+        "id": "seg_EP02_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP02_s1",
+          "down": "seg_EP02_s5",
+          "left": "seg_EP02_s3",
+          "right": "seg_EP02_s4"
+        }
+      },
+      {
+        "id": "seg_EP02_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP02_s2",
+          "down": "seg_EP02_s6",
+          "left": "seg_EP02_s3",
+          "right": "seg_EP02_s4"
+        }
+      },
+      {
+        "id": "seg_EP02_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP02_s3",
+          "down": "seg_EP02_back",
+          "left": "seg_EP02_s5",
+          "right": "seg_EP02_s6"
+        }
+      },
+      {
+        "id": "seg_EP02_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP02",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP02_s4",
+          "down": "seg_EP02_back",
+          "left": "seg_EP02_s5",
+          "right": "seg_EP02_s6"
+        }
+      },
+      {
+        "id": "seg_EP02_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP02",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP02_s5",
+          "down": "seg_EP02_s1",
+          "left": "seg_EP02_s5",
+          "right": "seg_EP02_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP03": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP03.png",
+    "buttons": [
+      {
+        "id": "detail_EP03_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP03_sub_sc",
+          "down": "detail_EP03_act_seg",
+          "left": "detail_EP03_act_play",
+          "right": "detail_EP03_act_play"
+        }
+      },
+      {
+        "id": "detail_EP03_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP03_act_play",
+          "down": "detail_EP03_act_back",
+          "left": "detail_EP03_act_seg",
+          "right": "detail_EP03_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP03_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP03_act_seg",
+          "down": "detail_EP03_sub_sc",
+          "left": "detail_EP03_act_back",
+          "right": "detail_EP03_act_back"
+        }
+      },
+      {
+        "id": "detail_EP03_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP03_act_back",
+          "down": "detail_EP03_act_play",
+          "left": "detail_EP03_sub_off",
+          "right": "detail_EP03_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP03_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP03_act_back",
+          "down": "detail_EP03_act_play",
+          "left": "detail_EP03_sub_sc",
+          "right": "detail_EP03_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP03_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP03_act_back",
+          "down": "detail_EP03_act_play",
+          "left": "detail_EP03_sub_tc",
+          "right": "detail_EP03_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP03_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP03_act_back",
+          "down": "detail_EP03_act_play",
+          "left": "detail_EP03_sub_jp",
+          "right": "detail_EP03_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP03": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP03.png",
+    "buttons": [
+      {
+        "id": "seg_EP03_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP03_s5",
+          "down": "seg_EP03_s3",
+          "left": "seg_EP03_s1",
+          "right": "seg_EP03_s2"
+        }
+      },
+      {
+        "id": "seg_EP03_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP03_s6",
+          "down": "seg_EP03_s4",
+          "left": "seg_EP03_s1",
+          "right": "seg_EP03_s2"
+        }
+      },
+      {
+        "id": "seg_EP03_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP03_s1",
+          "down": "seg_EP03_s5",
+          "left": "seg_EP03_s3",
+          "right": "seg_EP03_s4"
+        }
+      },
+      {
+        "id": "seg_EP03_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP03_s2",
+          "down": "seg_EP03_s6",
+          "left": "seg_EP03_s3",
+          "right": "seg_EP03_s4"
+        }
+      },
+      {
+        "id": "seg_EP03_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP03_s3",
+          "down": "seg_EP03_back",
+          "left": "seg_EP03_s5",
+          "right": "seg_EP03_s6"
+        }
+      },
+      {
+        "id": "seg_EP03_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP03",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP03_s4",
+          "down": "seg_EP03_back",
+          "left": "seg_EP03_s5",
+          "right": "seg_EP03_s6"
+        }
+      },
+      {
+        "id": "seg_EP03_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP03",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP03_s5",
+          "down": "seg_EP03_s1",
+          "left": "seg_EP03_s5",
+          "right": "seg_EP03_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP04": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP04.png",
+    "buttons": [
+      {
+        "id": "detail_EP04_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP04_sub_sc",
+          "down": "detail_EP04_act_seg",
+          "left": "detail_EP04_act_play",
+          "right": "detail_EP04_act_play"
+        }
+      },
+      {
+        "id": "detail_EP04_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP04_act_play",
+          "down": "detail_EP04_act_back",
+          "left": "detail_EP04_act_seg",
+          "right": "detail_EP04_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP04_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP04_act_seg",
+          "down": "detail_EP04_sub_sc",
+          "left": "detail_EP04_act_back",
+          "right": "detail_EP04_act_back"
+        }
+      },
+      {
+        "id": "detail_EP04_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP04_act_back",
+          "down": "detail_EP04_act_play",
+          "left": "detail_EP04_sub_off",
+          "right": "detail_EP04_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP04_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP04_act_back",
+          "down": "detail_EP04_act_play",
+          "left": "detail_EP04_sub_sc",
+          "right": "detail_EP04_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP04_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP04_act_back",
+          "down": "detail_EP04_act_play",
+          "left": "detail_EP04_sub_tc",
+          "right": "detail_EP04_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP04_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP04_act_back",
+          "down": "detail_EP04_act_play",
+          "left": "detail_EP04_sub_jp",
+          "right": "detail_EP04_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP04": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP04.png",
+    "buttons": [
+      {
+        "id": "seg_EP04_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP04_s5",
+          "down": "seg_EP04_s3",
+          "left": "seg_EP04_s1",
+          "right": "seg_EP04_s2"
+        }
+      },
+      {
+        "id": "seg_EP04_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP04_s6",
+          "down": "seg_EP04_s4",
+          "left": "seg_EP04_s1",
+          "right": "seg_EP04_s2"
+        }
+      },
+      {
+        "id": "seg_EP04_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP04_s1",
+          "down": "seg_EP04_s5",
+          "left": "seg_EP04_s3",
+          "right": "seg_EP04_s4"
+        }
+      },
+      {
+        "id": "seg_EP04_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP04_s2",
+          "down": "seg_EP04_s6",
+          "left": "seg_EP04_s3",
+          "right": "seg_EP04_s4"
+        }
+      },
+      {
+        "id": "seg_EP04_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP04_s3",
+          "down": "seg_EP04_back",
+          "left": "seg_EP04_s5",
+          "right": "seg_EP04_s6"
+        }
+      },
+      {
+        "id": "seg_EP04_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP04",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP04_s4",
+          "down": "seg_EP04_back",
+          "left": "seg_EP04_s5",
+          "right": "seg_EP04_s6"
+        }
+      },
+      {
+        "id": "seg_EP04_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP04",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP04_s5",
+          "down": "seg_EP04_s1",
+          "left": "seg_EP04_s5",
+          "right": "seg_EP04_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP05": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP05.png",
+    "buttons": [
+      {
+        "id": "detail_EP05_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP05_sub_sc",
+          "down": "detail_EP05_act_seg",
+          "left": "detail_EP05_act_play",
+          "right": "detail_EP05_act_play"
+        }
+      },
+      {
+        "id": "detail_EP05_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP05_act_play",
+          "down": "detail_EP05_act_back",
+          "left": "detail_EP05_act_seg",
+          "right": "detail_EP05_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP05_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP05_act_seg",
+          "down": "detail_EP05_sub_sc",
+          "left": "detail_EP05_act_back",
+          "right": "detail_EP05_act_back"
+        }
+      },
+      {
+        "id": "detail_EP05_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP05_act_back",
+          "down": "detail_EP05_act_play",
+          "left": "detail_EP05_sub_off",
+          "right": "detail_EP05_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP05_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP05_act_back",
+          "down": "detail_EP05_act_play",
+          "left": "detail_EP05_sub_sc",
+          "right": "detail_EP05_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP05_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP05_act_back",
+          "down": "detail_EP05_act_play",
+          "left": "detail_EP05_sub_tc",
+          "right": "detail_EP05_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP05_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP05_act_back",
+          "down": "detail_EP05_act_play",
+          "left": "detail_EP05_sub_jp",
+          "right": "detail_EP05_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP05": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP05.png",
+    "buttons": [
+      {
+        "id": "seg_EP05_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP05_s5",
+          "down": "seg_EP05_s3",
+          "left": "seg_EP05_s1",
+          "right": "seg_EP05_s2"
+        }
+      },
+      {
+        "id": "seg_EP05_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP05_s6",
+          "down": "seg_EP05_s4",
+          "left": "seg_EP05_s1",
+          "right": "seg_EP05_s2"
+        }
+      },
+      {
+        "id": "seg_EP05_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP05_s1",
+          "down": "seg_EP05_s5",
+          "left": "seg_EP05_s3",
+          "right": "seg_EP05_s4"
+        }
+      },
+      {
+        "id": "seg_EP05_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP05_s2",
+          "down": "seg_EP05_s6",
+          "left": "seg_EP05_s3",
+          "right": "seg_EP05_s4"
+        }
+      },
+      {
+        "id": "seg_EP05_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP05_s3",
+          "down": "seg_EP05_back",
+          "left": "seg_EP05_s5",
+          "right": "seg_EP05_s6"
+        }
+      },
+      {
+        "id": "seg_EP05_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP05",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP05_s4",
+          "down": "seg_EP05_back",
+          "left": "seg_EP05_s5",
+          "right": "seg_EP05_s6"
+        }
+      },
+      {
+        "id": "seg_EP05_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP05",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP05_s5",
+          "down": "seg_EP05_s1",
+          "left": "seg_EP05_s5",
+          "right": "seg_EP05_s6"
+        }
+      }
+    ]
+  },
+  "main_bd2": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\main_bd2.png",
+    "buttons": [
+      {
+        "id": "main_bd2_disc_6",
+        "kind": "nav",
+        "position": [
+          487,
+          712
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd2_disc_8",
+          "right": "main_bd2_disc_7",
+          "up": "main_bd2_disc_6",
+          "down": "main_bd2_extras_btn"
+        }
+      },
+      {
+        "id": "main_bd2_disc_7",
+        "kind": "nav",
+        "position": [
+          872,
+          712
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd2_disc_6",
+          "right": "main_bd2_disc_8",
+          "up": "main_bd2_disc_7",
+          "down": "main_bd2_extras_btn"
+        }
+      },
+      {
+        "id": "main_bd2_disc_8",
+        "kind": "nav",
+        "position": [
+          1257,
+          712
+        ],
+        "size": [
+          176,
+          6
+        ],
+        "target": "detail_EP08",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "left": "main_bd2_disc_7",
+          "right": "main_bd2_disc_6",
+          "up": "main_bd2_disc_8",
+          "down": "main_bd2_extras_btn"
+        }
+      },
+      {
+        "id": "main_bd2_extras_btn",
+        "kind": "nav",
+        "position": [
+          820,
+          902
+        ],
+        "size": [
+          280,
+          6
+        ],
+        "target": "extras_menu",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "main_bd2_disc_7",
+          "down": "main_bd2_disc_6",
+          "left": "main_bd2_disc_6",
+          "right": "main_bd2_disc_8"
+        }
+      }
+    ]
+  },
+  "detail_EP06": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP06.png",
+    "buttons": [
+      {
+        "id": "detail_EP06_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP06_sub_sc",
+          "down": "detail_EP06_act_seg",
+          "left": "detail_EP06_act_play",
+          "right": "detail_EP06_act_play"
+        }
+      },
+      {
+        "id": "detail_EP06_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP06_act_play",
+          "down": "detail_EP06_act_back",
+          "left": "detail_EP06_act_seg",
+          "right": "detail_EP06_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP06_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP06_act_seg",
+          "down": "detail_EP06_sub_sc",
+          "left": "detail_EP06_act_back",
+          "right": "detail_EP06_act_back"
+        }
+      },
+      {
+        "id": "detail_EP06_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP06_act_back",
+          "down": "detail_EP06_act_play",
+          "left": "detail_EP06_sub_off",
+          "right": "detail_EP06_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP06_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP06_act_back",
+          "down": "detail_EP06_act_play",
+          "left": "detail_EP06_sub_sc",
+          "right": "detail_EP06_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP06_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP06_act_back",
+          "down": "detail_EP06_act_play",
+          "left": "detail_EP06_sub_tc",
+          "right": "detail_EP06_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP06_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP06_act_back",
+          "down": "detail_EP06_act_play",
+          "left": "detail_EP06_sub_jp",
+          "right": "detail_EP06_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP06": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP06.png",
+    "buttons": [
+      {
+        "id": "seg_EP06_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP06_s5",
+          "down": "seg_EP06_s3",
+          "left": "seg_EP06_s1",
+          "right": "seg_EP06_s2"
+        }
+      },
+      {
+        "id": "seg_EP06_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP06_s6",
+          "down": "seg_EP06_s4",
+          "left": "seg_EP06_s1",
+          "right": "seg_EP06_s2"
+        }
+      },
+      {
+        "id": "seg_EP06_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP06_s1",
+          "down": "seg_EP06_s5",
+          "left": "seg_EP06_s3",
+          "right": "seg_EP06_s4"
+        }
+      },
+      {
+        "id": "seg_EP06_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP06_s2",
+          "down": "seg_EP06_s6",
+          "left": "seg_EP06_s3",
+          "right": "seg_EP06_s4"
+        }
+      },
+      {
+        "id": "seg_EP06_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP06_s3",
+          "down": "seg_EP06_back",
+          "left": "seg_EP06_s5",
+          "right": "seg_EP06_s6"
+        }
+      },
+      {
+        "id": "seg_EP06_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP06",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP06_s4",
+          "down": "seg_EP06_back",
+          "left": "seg_EP06_s5",
+          "right": "seg_EP06_s6"
+        }
+      },
+      {
+        "id": "seg_EP06_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP06",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP06_s5",
+          "down": "seg_EP06_s1",
+          "left": "seg_EP06_s5",
+          "right": "seg_EP06_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP07": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP07.png",
+    "buttons": [
+      {
+        "id": "detail_EP07_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP07_sub_sc",
+          "down": "detail_EP07_act_seg",
+          "left": "detail_EP07_act_play",
+          "right": "detail_EP07_act_play"
+        }
+      },
+      {
+        "id": "detail_EP07_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP07_act_play",
+          "down": "detail_EP07_act_back",
+          "left": "detail_EP07_act_seg",
+          "right": "detail_EP07_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP07_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP07_act_seg",
+          "down": "detail_EP07_sub_sc",
+          "left": "detail_EP07_act_back",
+          "right": "detail_EP07_act_back"
+        }
+      },
+      {
+        "id": "detail_EP07_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP07_act_back",
+          "down": "detail_EP07_act_play",
+          "left": "detail_EP07_sub_off",
+          "right": "detail_EP07_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP07_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP07_act_back",
+          "down": "detail_EP07_act_play",
+          "left": "detail_EP07_sub_sc",
+          "right": "detail_EP07_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP07_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP07_act_back",
+          "down": "detail_EP07_act_play",
+          "left": "detail_EP07_sub_tc",
+          "right": "detail_EP07_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP07_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP07_act_back",
+          "down": "detail_EP07_act_play",
+          "left": "detail_EP07_sub_jp",
+          "right": "detail_EP07_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP07": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP07.png",
+    "buttons": [
+      {
+        "id": "seg_EP07_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP07_s5",
+          "down": "seg_EP07_s3",
+          "left": "seg_EP07_s1",
+          "right": "seg_EP07_s2"
+        }
+      },
+      {
+        "id": "seg_EP07_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP07_s6",
+          "down": "seg_EP07_s4",
+          "left": "seg_EP07_s1",
+          "right": "seg_EP07_s2"
+        }
+      },
+      {
+        "id": "seg_EP07_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP07_s1",
+          "down": "seg_EP07_s5",
+          "left": "seg_EP07_s3",
+          "right": "seg_EP07_s4"
+        }
+      },
+      {
+        "id": "seg_EP07_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP07_s2",
+          "down": "seg_EP07_s6",
+          "left": "seg_EP07_s3",
+          "right": "seg_EP07_s4"
+        }
+      },
+      {
+        "id": "seg_EP07_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP07_s3",
+          "down": "seg_EP07_back",
+          "left": "seg_EP07_s5",
+          "right": "seg_EP07_s6"
+        }
+      },
+      {
+        "id": "seg_EP07_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP07",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP07_s4",
+          "down": "seg_EP07_back",
+          "left": "seg_EP07_s5",
+          "right": "seg_EP07_s6"
+        }
+      },
+      {
+        "id": "seg_EP07_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP07",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP07_s5",
+          "down": "seg_EP07_s1",
+          "left": "seg_EP07_s5",
+          "right": "seg_EP07_s6"
+        }
+      }
+    ]
+  },
+  "detail_EP08": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\detail_EP08.png",
+    "buttons": [
+      {
+        "id": "detail_EP08_act_play",
+        "kind": "nav",
+        "position": [
+          830,
+          504
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "FILM:EP08",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP08_sub_sc",
+          "down": "detail_EP08_act_seg",
+          "left": "detail_EP08_act_play",
+          "right": "detail_EP08_act_play"
+        }
+      },
+      {
+        "id": "detail_EP08_act_seg",
+        "kind": "nav",
+        "position": [
+          830,
+          596
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "seg_EP08",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP08_act_play",
+          "down": "detail_EP08_act_back",
+          "left": "detail_EP08_act_seg",
+          "right": "detail_EP08_act_seg"
+        }
+      },
+      {
+        "id": "detail_EP08_act_back",
+        "kind": "nav",
+        "position": [
+          830,
+          688
+        ],
+        "size": [
+          540,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "detail_EP08_act_seg",
+          "down": "detail_EP08_sub_sc",
+          "left": "detail_EP08_act_back",
+          "right": "detail_EP08_act_back"
+        }
+      },
+      {
+        "id": "detail_EP08_sub_sc",
+        "kind": "subtitle",
+        "position": [
+          835,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "s_sc",
+        "dpad": {
+          "up": "detail_EP08_act_back",
+          "down": "detail_EP08_act_play",
+          "left": "detail_EP08_sub_off",
+          "right": "detail_EP08_sub_tc"
+        }
+      },
+      {
+        "id": "detail_EP08_sub_tc",
+        "kind": "subtitle",
+        "position": [
+          1005,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "s_tc",
+        "dpad": {
+          "up": "detail_EP08_act_back",
+          "down": "detail_EP08_act_play",
+          "left": "detail_EP08_sub_sc",
+          "right": "detail_EP08_sub_jp"
+        }
+      },
+      {
+        "id": "detail_EP08_sub_jp",
+        "kind": "subtitle",
+        "position": [
+          1175,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "s_jp",
+        "dpad": {
+          "up": "detail_EP08_act_back",
+          "down": "detail_EP08_act_play",
+          "left": "detail_EP08_sub_tc",
+          "right": "detail_EP08_sub_off"
+        }
+      },
+      {
+        "id": "detail_EP08_sub_off",
+        "kind": "subtitle",
+        "position": [
+          1345,
+          812
+        ],
+        "size": [
+          150,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "OFF",
+        "dpad": {
+          "up": "detail_EP08_act_back",
+          "down": "detail_EP08_act_play",
+          "left": "detail_EP08_sub_jp",
+          "right": "detail_EP08_sub_sc"
+        }
+      }
+    ]
+  },
+  "seg_EP08": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\seg_EP08.png",
+    "buttons": [
+      {
+        "id": "seg_EP08_s1",
+        "kind": "chapter",
+        "position": [
+          280,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg1",
+        "dpad": {
+          "up": "seg_EP08_s5",
+          "down": "seg_EP08_s3",
+          "left": "seg_EP08_s1",
+          "right": "seg_EP08_s2"
+        }
+      },
+      {
+        "id": "seg_EP08_s2",
+        "kind": "chapter",
+        "position": [
+          1060,
+          402
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg2",
+        "dpad": {
+          "up": "seg_EP08_s6",
+          "down": "seg_EP08_s4",
+          "left": "seg_EP08_s1",
+          "right": "seg_EP08_s2"
+        }
+      },
+      {
+        "id": "seg_EP08_s3",
+        "kind": "chapter",
+        "position": [
+          280,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg3",
+        "dpad": {
+          "up": "seg_EP08_s1",
+          "down": "seg_EP08_s5",
+          "left": "seg_EP08_s3",
+          "right": "seg_EP08_s4"
+        }
+      },
+      {
+        "id": "seg_EP08_s4",
+        "kind": "chapter",
+        "position": [
+          1060,
+          554
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg4",
+        "dpad": {
+          "up": "seg_EP08_s2",
+          "down": "seg_EP08_s6",
+          "left": "seg_EP08_s3",
+          "right": "seg_EP08_s4"
+        }
+      },
+      {
+        "id": "seg_EP08_s5",
+        "kind": "chapter",
+        "position": [
+          280,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg5",
+        "dpad": {
+          "up": "seg_EP08_s3",
+          "down": "seg_EP08_back",
+          "left": "seg_EP08_s5",
+          "right": "seg_EP08_s6"
+        }
+      },
+      {
+        "id": "seg_EP08_s6",
+        "kind": "chapter",
+        "position": [
+          1060,
+          706
+        ],
+        "size": [
+          560,
+          6
+        ],
+        "target": null,
+        "film_key": "EP08",
+        "content_ref": "seg6",
+        "dpad": {
+          "up": "seg_EP08_s4",
+          "down": "seg_EP08_back",
+          "left": "seg_EP08_s5",
+          "right": "seg_EP08_s6"
+        }
+      },
+      {
+        "id": "seg_EP08_back",
+        "kind": "nav",
+        "position": [
+          810,
+          880
+        ],
+        "size": [
+          300,
+          6
+        ],
+        "target": "detail_EP08",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "seg_EP08_s5",
+          "down": "seg_EP08_s1",
+          "left": "seg_EP08_s5",
+          "right": "seg_EP08_s6"
+        }
+      }
+    ]
+  },
+  "extras_menu": {
+    "image": "F:\\空之境界_BDMV主机版\\menu_art\\extras_menu.png",
+    "buttons": [
+      {
+        "id": "extras_play_remix",
+        "kind": "nav",
+        "position": [
+          220,
+          412
+        ],
+        "size": [
+          700,
+          6
+        ],
+        "target": "FILM:REMIX",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_back_main",
+          "down": "extras_play_tokuten",
+          "left": "extras_play_remix",
+          "right": "extras_play_remix"
+        }
+      },
+      {
+        "id": "extras_play_tokuten",
+        "kind": "nav",
+        "position": [
+          220,
+          600
+        ],
+        "size": [
+          700,
+          6
+        ],
+        "target": "FILM:TOKUTEN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_play_remix",
+          "down": "extras_back_main",
+          "left": "extras_play_tokuten",
+          "right": "extras_play_tokuten"
+        }
+      },
+      {
+        "id": "extras_back_main",
+        "kind": "nav",
+        "position": [
+          220,
+          798
+        ],
+        "size": [
+          460,
+          6
+        ],
+        "target": "MAIN",
+        "film_key": null,
+        "content_ref": null,
+        "dpad": {
+          "up": "extras_play_tokuten",
+          "down": "extras_play_remix",
+          "left": "extras_back_main",
+          "right": "extras_back_main"
+        }
+      }
+    ]
+  }
+}

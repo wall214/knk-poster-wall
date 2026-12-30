@@ -1,0 +1,31 @@
+Disc: F:\空之境界_BDMV主机版\BD2_OUT_FX\BDMV
+
+Titel: 5
+  00000.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00001.mpls  Film     3544 s, Ton 1, Untertitel 3, Kapitelmarken 7
+  00002.mpls  Film     7200 s, Ton 1, Untertitel 3, Kapitelmarken 7
+  00003.mpls  Film     1984 s, Ton 1, Untertitel 3, Kapitelmarken 7
+  00004.mpls  Film     3689 s, Ton 1, Untertitel 3, Kapitelmarken 2
+  00005.mpls  Film     2952 s, Ton 1, Untertitel 1, Kapitelmarken 2
+  00006.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00007.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00008.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00009.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00010.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00011.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  00012.mpls  Menü     30 s, Ton 1, Untertitel 0, Kapitelmarken 1
+  Menü 00000: Seite 0: 4 Buttons
+  Menü 00006: Seite 0: 7 Buttons
+  Menü 00007: Seite 0: 7 Buttons
+  Menü 00008: Seite 0: 7 Buttons
+  Menü 00009: Seite 0: 3 Buttons
+  Menü 00010: Seite 0: 7 Buttons
+  Menü 00011: Seite 0: 7 Buttons
+  Menü 00012: Seite 0: 7 Buttons
+
+────────────────────────────────────────────────────────────────────────
+Durchlauf mit 2D-Fernseher: 50003 Zustände geprüft
+────────────────────────────────────────────────────────────────────────
+Erreichte Titel: 1, 2, 3, 4, 5 von 5
+ℹ Durchlauf nach 50003 Zuständen abgebrochen, nicht alle Wege wurden geprüft
+Ergebnis: 0 Fehler, 0 Warnungen, 1 Hinweise

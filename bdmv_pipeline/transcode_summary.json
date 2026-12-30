@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "elapsed_min": 37.42,
+  "items": {
+    "EP01": {
+      "video_bytes": 2414669652,
+      "audio_bytes": 240724480
+    },
+    "EP02": {
+      "video_bytes": 2962492549,
+      "audio_bytes": 288130560
+    },
+    "EP03": {
+      "video_bytes": 2825637268,
+      "audio_bytes": 275560960
+    },
+    "EP04": {
+      "video_bytes": 2250576390,
+      "audio_bytes": 217743360
+    },
+    "EP05": {
+      "video_bytes": 5876503334,
+      "audio_bytes": 546708480
+    },
+    "EP06": {
+      "video_bytes": 2898667198,
+      "audio_bytes": 283489280
+    },
+    "EP07": {
+      "video_bytes": 6215083882,
+      "audio_bytes": 576017920
+    },
+    "EP08": {
+      "video_bytes": 1749107455,
+      "audio_bytes": 158748160
+    },
+    "REMIX": {
+      "video_bytes": 3076674139,
+      "audio_bytes": 295098880
+    },
+    "TOKUTEN": {
+      "video_bytes": 2536438829,
+      "audio_bytes": 165319168
+    }
+  }
+}
