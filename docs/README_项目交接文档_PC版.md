@@ -4,10 +4,10 @@
 
 1. **昨天（12/29）的两套成品现在都已完整还原，且本地两版并存：**
    - **PC 海报墙版（主维护版）**：`F:\BD海报墙_空之境界\`。18:25–18:56 那次有问题的重建已彻底推翻：删除其 ISO 与暂存生成物，从昨天归档的权威源码（`MenuHost.cs` / `menu_template.html` / `deploy_final.py` 与 `menu_host.exe` SHA256 `092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`）重新 `deploy_final.py` + `rebuild_iso_fixed.ps1` 生成两张纯 UDF ISO。
-     - 新 BD1 ISO：14,664,138,752 字节，SHA256 `4A28BFAC0A2117DE457395CDC2340D5D1FF312D84354B7AF1AE8A9878D440161`
-     - 新 BD2 ISO：15,843,852,288 字节，SHA256 `A5045A6B0C430D00E862CF59E7361BD588F59E11AABB8FD496FDC3FAB495ABC4`
+     - 新 BD1 ISO：14,664,138,752 字节，SHA256 `3DA00CFBE50269A82F4E0A3157C980418D2BD9EDE36994C53B4EE781C9FEB7FF`
+     - 新 BD2 ISO：15,843,852,288 字节，SHA256 `B3A2D1A5A069298847B4C92FF2415555F4D856DC7CBF73D8E6FBF00F23B627E5`
      - 实机挂载运行态验证全过：`debug_pc_mount_runtime.py`（BD1、BD2 external-mpv 全过，含 BD2 退出后 BGM 正确恢复 EP08.mp3——有问题的重建版此前停在了 EP07.mp3）；内置 uosc 分支 `env_mode='builtin'` 全过（F2 开启 FSRCNNX、hwdec=d3d11va、快进 +18.44s、ESC 恢复）。
-     - 当前挂载盘符（以 `KNOKAI_TAG.txt` 为准）：**BD1 = H:，BD2 = E:**（Windows 挂载管理器按 ISO 记忆分配；与之前 E:/G: 不同属正常）。
+     - 当前挂载盘符（以 `KNOKAI_TAG.txt` 为准）：**PC BD1 = E:，PC BD2 = H:；BDMV FX BD1 = G:，BDMV FX BD2 = I:**（四盘同时挂载）（Windows 挂载管理器按 ISO 记忆分配；与之前 E:/G: 不同属正常）。
    - **BDMV 主机蓝光版（含 FX 增强）**：`F:\空之境界_BDMV主机版\`。从回收站按 `$I` 元数据精确还原 4,256 个文件（163.58 GB）以及 `%APPDATA%\Kodi` 用户缓存，两张 FX ISO 的 SHA256 与还原前记录**逐字节一致**：
      - `BD1_OUT_FX\KNK_BD1_MOVIE.iso`：19,967,180,800 字节，SHA256 `4c19195f131df67535a4936d9a0fc6c1452c72bbe1e34389af7b900246a16387`
      - `BD2_OUT_FX\KNK_BD2_MOVIE.iso`：19,907,674,112 字节，SHA256 `b4ac3f9ffb31e702ba82368199a45ef16b13feb7136352489008f06205e09155`
@@ -23,16 +23,21 @@
 
 ---
 
+
+### 光盘切换重叠 bug 修复（2026-12-30 21:45 已进新 ISO）
+- 原因：`layoutDiscs()` 在选中模式下只更新当前选中光盘的 `left/top/width`，旧选中光盘仍停留在中心偏左大圆位置，新光盘也转过去，导致两张光盘叠在同一点一起转；另外旧光盘的 `_spinTimer` 未清会残留自转。
+- 修复：`menu_template.html` 中选中模式下新光盘位于中心偏左（450px），其余未选光盘统一缩小（约 146px）排成主光盘正下方一行（透明度 0.42，悬停 0.88），互不重叠且可直接点击换集；非选中分支清理 `_spinTimer`。`deploy_final.py` 已同步重新生成两张 ISO（哈希见上文），`verify_disc_switch.py` 在挂载盘实测连续切换多轮重叠率均为 `0.0000`，`backToGrid()` 复原正常。
+
 ---
 
 ## 1. 项目概览与当前播放/菜单体验
 
 把剧场版《空之境界》1–8 章蓝光（DBD-Raws 源）做成两张蓝光数据盘（纯 UDF 2.50 ISO）：
 
-- **BD1**：第 01–05 章，ISO 大小 **14,664,138,752** 字节，SHA256 `4A28BFAC0A2117DE457395CDC2340D5D1FF312D84354B7AF1AE8A9878D440161`。
-- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **15,843,852,288** 字节，SHA256 `A5045A6B0C430D00E862CF59E7361BD588F59E11AABB8FD496FDC3FAB495ABC4`。
+- **BD1**：第 01–05 章，ISO 大小 **14,664,138,752** 字节，SHA256 `3DA00CFBE50269A82F4E0A3157C980418D2BD9EDE36994C53B4EE781C9FEB7FF`。
+- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **15,843,852,288** 字节，SHA256 `B3A2D1A5A069298847B4C92FF2415555F4D856DC7CBF73D8E6FBF00F23B627E5`。
 - 最新 `menu_host.exe` SHA256：`092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`（源码位于 `C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\MenuHost.cs`）。
-- 当前挂载盘符（以根目录 `KNOKAI_TAG.txt` 为准，重打包后会变）：**BD1 = H:，BD2 = E:**（挂载盘符由 Windows 按 ISO 记忆分配，以根目录 `KNOKAI_TAG.txt` 内容为准；当前均为 UDF）。
+- 当前挂载盘符（以根目录 `KNOKAI_TAG.txt` 为准，重打包后会变）：**BD1 = E:，BD2 = H:**（挂载盘符由 Windows 按 ISO 记忆分配，以根目录 `KNOKAI_TAG.txt` 内容为准；当前均为 UDF）。
 
 当前使用体验（用户已逐项确认方向）：
 1. **菜单背景音乐（BGM）**

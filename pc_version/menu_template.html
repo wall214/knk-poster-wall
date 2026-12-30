@@ -69,8 +69,8 @@ body.has-selection #gridHint{opacity:0;transform:translateY(-14px)}
 .orbit-svg{position:fixed;left:6%;right:6%;top:44%;width:88%;height:180px;transform:translateY(-50%);z-index:10;pointer-events:none;opacity:.48;transition:opacity .6s}
 body.has-selection .orbit-svg{opacity:0}
 .disc-item{position:absolute;pointer-events:auto;transition:left .95s cubic-bezier(.19,1,.22,1),top .95s cubic-bezier(.19,1,.22,1),width .95s cubic-bezier(.19,1,.22,1),opacity .65s ease,transform .55s cubic-bezier(.2,.85,.25,1);will-change:left,top,width,transform}
-.disc-item.dimmed{opacity:.14;pointer-events:auto;cursor:pointer}
-.disc-item.dimmed:hover{opacity:.55}
+.disc-item.dimmed{opacity:.42;pointer-events:auto;cursor:pointer}
+.disc-item.dimmed:hover{opacity:.88}
 .enso{position:absolute;left:-7%;top:-7%;width:114%;height:114%;pointer-events:none;opacity:0;transform:rotate(-24deg) scale(.92);transition:opacity .4s ease,transform .6s ease}
 .disc-item:hover .enso{opacity:.92;transform:rotate(8deg) scale(1.03)}
 .disc-shell{position:relative;width:100%;aspect-ratio:1/1;transition:transform .48s cubic-bezier(.2,.85,.25,1)}
@@ -435,16 +435,27 @@ function layoutDiscs(){
   if(n>=5){ size=Math.min(vw*0.162, vh*0.34, 268); gap=Math.max(24, Math.min(vw*0.035, 62)); yCenter=vh*0.455; }
   else { size=Math.min(vw*0.20, vh*0.37, 322); gap=Math.max(60, vw*0.075); yCenter=vh*0.45; }
   const totalW=n*size+(n-1)*gap;
-  items.forEach((it,i)=>{
-    const el=discEls[it.id], spin=el.querySelector('.disc-spin');
-    if(mode==='grid'){
-      const x=(vw-totalW)/2 + i*(size+gap);
+  if(mode==='grid'){
+    items.forEach((it,i)=>{
+      const el=discEls[it.id], x=(vw-totalW)/2 + i*(size+gap);
       el.style.width=size+'px'; el.style.left=x+'px'; el.style.top=(yCenter-size/2)+'px'; el.style.zIndex=10;
-    } else if(it.id===selectedId){
-      const ss=Math.min(vw*0.29, vh*0.48, 450);
-      const x=vw*0.285 - ss/2, y=vh*0.465 - ss/2;
-      el.style.width=ss+'px'; el.style.left=x+'px'; el.style.top=y+'px'; el.style.zIndex=35;
-    }
+    });
+    return;
+  }
+  // Selected mode: big disc at center-left; other discs in a separate neat row below it so none ever stack on top of it
+  const ss=Math.min(vw*0.29, vh*0.48, 450), selX=vw*0.285 - ss/2, selY=vh*0.465 - ss/2;
+  const selEl=discEls[selectedId];
+  selEl.style.width=ss+'px'; selEl.style.left=selX+'px'; selEl.style.top=selY+'px'; selEl.style.zIndex=35;
+  const others=items.filter(o=>o.id!==selectedId), m=others.length;
+  if(!m) return;
+  const bandTop=selY + ss + 22, bandH=Math.max(70, vh - 138 - bandTop);
+  let dsize=Math.min(146, bandH*0.86), dgap=Math.max(14, dsize*0.3), dTotal=m*dsize+(m-1)*dgap;
+  const maxW=vw*0.48;
+  if(dTotal>maxW){ dsize=maxW/(m+(m-1)*0.3); dgap=dsize*0.3; dTotal=m*dsize+(m-1)*dgap; }
+  const dy=bandTop+(bandH-dsize)/2, dx0=vw*0.285-dTotal/2;
+  others.forEach((it,j)=>{
+    const el=discEls[it.id];
+    el.style.width=dsize+'px'; el.style.left=(dx0+j*(dsize+dgap))+'px'; el.style.top=dy+'px'; el.style.zIndex=20;
   });
 }
 
@@ -473,7 +484,7 @@ function selectDisc(id){
       el._spinTimer=setTimeout(()=>{ spin.classList.add('idle-spin'); spin.style.transition='none'; spin.style.transform=''; },1100);
     } else {
       el.classList.add('dimmed'); el.classList.remove('selected');
-      spin.classList.remove('idle-spin'); spin.style.transition='none'; spin.style.transform='';
+      clearTimeout(el._spinTimer); spin.classList.remove('idle-spin'); spin.style.transition='none'; spin.style.transform='';
     }
   });
   layoutDiscs();
