@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """PC 海报墙版只读自检（默认只查大小与结构，--full 才重算两张 ISO 的 SHA256）"""
-import os, sys, hashlib
+import os, sys, hashlib, string
 
 FULL = '--full' in sys.argv
 PC_ROOT = r'F:\BD海报墙_空之境界'
 SRC = r'C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat'
 EXPECT_ISO = {
-    os.path.join(PC_ROOT, '空之境界_BD1.iso'): (14664138752, 'EFF54F6D8F727CD88224EF936B2D55CDDE909B8A3B3342118268B59B91B7C472'),
-    os.path.join(PC_ROOT, '空之境界_BD2.iso'): (15843852288, '130AD7D71429C538DB7C24478815AB94FF40A62BBE5ACE74AB720DBC5376306A'),
+    os.path.join(PC_ROOT, '空之境界_BD1.iso'): (14664138752, '4A28BFAC0A2117DE457395CDC2340D5D1FF312D84354B7AF1AE8A9878D440161'),
+    os.path.join(PC_ROOT, '空之境界_BD2.iso'): (15843852288, 'A5045A6B0C430D00E862CF59E7361BD588F59E11AABB8FD496FDC3FAB495ABC4'),
 }
 HOST_SHA = '092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8'
 
@@ -35,10 +35,17 @@ for fn in ['MenuHost.cs', 'menu_template.html', 'deploy_final.py', 'build_native
     chk('源码 ' + fn, os.path.exists(os.path.join(SRC, fn)))
 chk('menu_host.exe', sha256(os.path.join(PC_ROOT, '_tools', 'menu_host.exe')) == HOST_SHA)
 
-for drv, eps in [('E:', range(1, 6)), ('G:', range(6, 9))]:
-    tag = os.path.join(drv + os.sep, 'KNOKAI_TAG.txt')
-    if not os.path.exists(tag):
-        print(f'[SKIP] {drv} 未挂载（双击 ISO 挂载后可再测）')
+def find_disc(tag):
+    for d in string.ascii_uppercase:
+        p = os.path.join(d + ':\\', 'KNOKAI_TAG.txt')
+        if os.path.exists(p) and open(p, encoding='ascii', errors='replace').read().strip() == tag:
+            return d + ':'
+    return None
+
+for label, eps in [('BD1', range(1, 6)), ('BD2', range(6, 9))]:
+    drv = find_disc(label)
+    if not drv:
+        print(f'[SKIP] {label} 未挂载（双击 ISO 挂载后可再测）')
         continue
     chk(f'{drv} menu_host.exe', sha256(os.path.join(drv + os.sep, 'menu_host.exe')) == HOST_SHA)
     html = open(os.path.join(drv + os.sep, 'index.html'), encoding='utf-8').read()

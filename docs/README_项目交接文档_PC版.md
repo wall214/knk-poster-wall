@@ -1,27 +1,27 @@
 # 《空之境界》BD 光盘海报墙项目交接文档
 
-## 0. 最终交接状态与下一班 AI 导读（2026-12-30 17:45 最终更新，必读）
+## 0. 最终交接状态（2026-12-30 20:45 双版本完整还原，必读）
 
-1. **当前唯一维护版本：PC 海报墙版（HTML + 原生独立 MPV）**，本地所有非 PC 版资源已按用户要求清理完毕：
-   - 已删除：`F:\空之境界_BDMV主机版\` 整个目录（含全部 BDMV 试制 ISO、转码流、工具链与下载的 Kodi 便携版）以及 `C:\Users\熊天宇\AppData\Roaming\Kodi` 用户缓存。
-   - 完整保留：`F:\BD海报墙_空之境界\`（成品 ISO、`BD1`/`BD2` 目录、`_tools`、交接文档与交接包）、原片源 `F:\空之境界\`、PC 源码目录 `C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\`、本机 `D:\mpv-lazy`。
-   - 当前挂载：`E:` = PC BD1，`G:` = PC BD2（根目录均有 `KNOKAI_TAG.txt`）。清理后已运行 `verify_pc.py` 自检，**FAILS = 0**（成品 ISO 大小、`menu_host.exe` 哈希、BGM 音轨、内置 uosc mpv 均完好）。
-2. **GitHub 源码归档仓库**：<https://github.com/wall214/knk-poster-wall>（public，`main` 分支，约 19MB）
-   - `pc_version/`：PC 版全部源码与 ISO 打包脚本；`tools/galgame-disc-pack`：打包工具脚本。
-   - `bdmv_pipeline/`：标准蓝光 BDMV/HDMV（FX 增强版）全部 Python 管线源码、菜单图与规格 JSON、构建与模拟验证报告。
-   - `docs/`：PC 版详细交接文档（与本文一致）与历史交接文档；`tests/`：自检与挂载验证脚本；`screenshots/`：FX 版 Kodi 实机截图。
-   - 本地离线备份：`F:\BD海报墙_空之境界\knk-poster-wall-github.zip` 即上述仓库内容压缩包。
-3. **交接压缩包（给下一班 AI）**：`F:\BD海报墙_空之境界\空之境界海报墙_交接包.zip`，内含本文档、`给下一班AI的说明.txt`、PC 源码、打包工具、自检脚本和 BDMV 管线源码备份。把这个 zip 传给下一班 AI 即可无缝接手。
-4. **常见操作速查**：
-   - 改前端或后端后一键编译并同步到盘暂存目录：`python "C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\build_native.py"`（自动调 `csc` 编译 `MenuHost.cs` → 覆盖 `_tools\menu_host.exe` → 调 `deploy_final.py` 部署到 `F:\BD海报墙_空之境界\BD1` 和 `BD2`）。注意：部署到暂存目录后，若 ISO 已挂载需重打包 ISO 或同步挂载盘根目录文件（`menu_host.exe` 运行时锁定需先关菜单）。
-   - 重打两张纯 UDF ISO：用 PowerShell 运行 `F:\BD海报墙_空之境界\rebuild_iso_fixed.ps1`（若里面 Doubao 缓存路径失效，把脚本第 2 行 `$script` 改成 `F:\BD海报墙_空之境界\交接包工具\galgame-disc-pack\scripts\Build-Iso.ps1` 或仓库内 `tools/galgame-disc-pack/scripts/Build-Iso.ps1`）。
-   - 自检：PC 盘挂载后运行 `python verify_pc.py`（加 `--full` 校验两张 ISO 全量 SHA256）。
-   - 新 ISO 重打包前务必备份或先改输出文件名，避免 WorkBuddy 大文件回收站删除限制（`trash-failed`）导致脚本中断；挂载中的 ISO 须先 `Dismount-DiskImage` 卸载。
+1. **昨天（12/29）的两套成品现在都已完整还原，且本地两版并存：**
+   - **PC 海报墙版（主维护版）**：`F:\BD海报墙_空之境界\`。18:25–18:56 那次有问题的重建已彻底推翻：删除其 ISO 与暂存生成物，从昨天归档的权威源码（`MenuHost.cs` / `menu_template.html` / `deploy_final.py` 与 `menu_host.exe` SHA256 `092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`）重新 `deploy_final.py` + `rebuild_iso_fixed.ps1` 生成两张纯 UDF ISO。
+     - 新 BD1 ISO：14,664,138,752 字节，SHA256 `4A28BFAC0A2117DE457395CDC2340D5D1FF312D84354B7AF1AE8A9878D440161`
+     - 新 BD2 ISO：15,843,852,288 字节，SHA256 `A5045A6B0C430D00E862CF59E7361BD588F59E11AABB8FD496FDC3FAB495ABC4`
+     - 实机挂载运行态验证全过：`debug_pc_mount_runtime.py`（BD1、BD2 external-mpv 全过，含 BD2 退出后 BGM 正确恢复 EP08.mp3——有问题的重建版此前停在了 EP07.mp3）；内置 uosc 分支 `env_mode='builtin'` 全过（F2 开启 FSRCNNX、hwdec=d3d11va、快进 +18.44s、ESC 恢复）。
+     - 当前挂载盘符（以 `KNOKAI_TAG.txt` 为准）：**BD1 = H:，BD2 = E:**（Windows 挂载管理器按 ISO 记忆分配；与之前 E:/G: 不同属正常）。
+   - **BDMV 主机蓝光版（含 FX 增强）**：`F:\空之境界_BDMV主机版\`。从回收站按 `$I` 元数据精确还原 4,256 个文件（163.58 GB）以及 `%APPDATA%\Kodi` 用户缓存，两张 FX ISO 的 SHA256 与还原前记录**逐字节一致**：
+     - `BD1_OUT_FX\KNK_BD1_MOVIE.iso`：19,967,180,800 字节，SHA256 `4c19195f131df67535a4936d9a0fc6c1452c72bbe1e34389af7b900246a16387`
+     - `BD2_OUT_FX\KNK_BD2_MOVIE.iso`：19,907,674,112 字节，SHA256 `b4ac3f9ffb31e702ba82368199a45ef16b13feb7136352489008f06205e09155`
+     - 内含完整 `pipeline/`、`menu_art/`、`menu_art_ui/`、`assets_gen/`、`media/`、Kodi 便携版 `_tools/kodi/app/kodi.exe` 与 `启动_Kodi_蓝光菜单.bat`。
+2. **回收站核验结论**：回收站里 5,630 条 `F:\空之境界_BDMV主机版\...` 记录删除时间为 **2026-12-30 17:40（今天）**，是此前按用户要求清理的 BDMV 主机版与 Kodi，**并不是昨天 12/29 的 PC 版**；昨天 PC 版从未进回收站。现已按上述方式把 BDMV 版原样还原、PC 版从权威源码重建完成。
+3. **GitHub 源码归档仓库**：<https://github.com/wall214/knk-poster-wall>（含 PC 版源码、BDMV FX 管线源码、菜单素材规格、测试脚本与实机截图）。本地离线备份：`F:\BD海报墙_空之境界\knk-poster-wall-github.zip`。
+4. **交接压缩包**：`F:\BD海报墙_空之境界\空之境界海报墙_交接包.zip`（含本文档与 `给下一班AI的说明.txt`、PC 源码、打包工具、自检脚本、BDMV 管线源码备份）。
+5. **常用命令速查**：
+   - 自检：`python verify_pc.py`（自动按 `KNOKAI_TAG.txt` 识别盘符；`--full` 校验 ISO SHA256）
+   - 改代码后部署：`python "C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\build_native.py"`（编译 `MenuHost.cs` → 同步 `_tools\menu_host.exe` → `deploy_final.py` 更新 BD1/BD2 暂存）
+   - 重打 ISO：`Set-ExecutionPolicy -Scope Process Bypass -Force; & 'F:\BD海报墙_空之境界\rebuild_iso_fixed.ps1'`（后台运行，约 10 分钟；勿同时跑 40GB 哈希校验以免磁盘争用拖慢到 20 分钟）
+   - BDMV 菜单查看：挂载 `BD1_OUT_FX\KNK_BD1_MOVIE.iso` 后运行 `启动_Kodi_蓝光菜单.bat`（URL 中盘符冒号须转义为 `%3A`）。
 
 ---
-
-> 最新更新时间：2026-12-30 00:15（魔眼螺旋新纹章去准星化 + 跨电脑内置 uosc 播放器完备增强版，纯 UDF ISO 已重打包并挂载实测）。
-> 两张纯 UDF 2.50 ISO 已串行重打包完成，并在挂载盘实机测试全部通过。
 
 ---
 
@@ -29,10 +29,10 @@
 
 把剧场版《空之境界》1–8 章蓝光（DBD-Raws 源）做成两张蓝光数据盘（纯 UDF 2.50 ISO）：
 
-- **BD1**：第 01–05 章，ISO 大小 **14,664,138,752** 字节，SHA256 `EFF54F6D8F727CD88224EF936B2D55CDDE909B8A3B3342118268B59B91B7C472`。
-- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **15,843,852,288** 字节，SHA256 `130AD7D71429C538DB7C24478815AB94FF40A62BBE5ACE74AB720DBC5376306A`。
+- **BD1**：第 01–05 章，ISO 大小 **14,664,138,752** 字节，SHA256 `4A28BFAC0A2117DE457395CDC2340D5D1FF312D84354B7AF1AE8A9878D440161`。
+- **BD2**：第 06–08 章 + 特典/Remix/SP 等，ISO 大小 **15,843,852,288** 字节，SHA256 `A5045A6B0C430D00E862CF59E7361BD588F59E11AABB8FD496FDC3FAB495ABC4`。
 - 最新 `menu_host.exe` SHA256：`092C6F7B15A2C841E135F96DFCE7730068C08FE9FC87317CD5FA32C6CE6974D8`（源码位于 `C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\MenuHost.cs`）。
-- 当前挂载盘符（以根目录 `KNOKAI_TAG.txt` 为准，重打包后会变）：**BD1 = E:，BD2 = G:**（当前均为 UDF）。
+- 当前挂载盘符（以根目录 `KNOKAI_TAG.txt` 为准，重打包后会变）：**BD1 = H:，BD2 = E:**（挂载盘符由 Windows 按 ISO 记忆分配，以根目录 `KNOKAI_TAG.txt` 内容为准；当前均为 UDF）。
 
 当前使用体验（用户已逐项确认方向）：
 1. **菜单背景音乐（BGM）**
