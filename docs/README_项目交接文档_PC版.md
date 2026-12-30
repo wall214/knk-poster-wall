@@ -1,5 +1,25 @@
 # 《空之境界》BD 光盘海报墙项目交接文档
 
+## 0. 最终交接状态与下一班 AI 导读（2026-12-30 17:45 最终更新，必读）
+
+1. **当前唯一维护版本：PC 海报墙版（HTML + 原生独立 MPV）**，本地所有非 PC 版资源已按用户要求清理完毕：
+   - 已删除：`F:\空之境界_BDMV主机版\` 整个目录（含全部 BDMV 试制 ISO、转码流、工具链与下载的 Kodi 便携版）以及 `C:\Users\熊天宇\AppData\Roaming\Kodi` 用户缓存。
+   - 完整保留：`F:\BD海报墙_空之境界\`（成品 ISO、`BD1`/`BD2` 目录、`_tools`、交接文档与交接包）、原片源 `F:\空之境界\`、PC 源码目录 `C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\`、本机 `D:\mpv-lazy`。
+   - 当前挂载：`E:` = PC BD1，`G:` = PC BD2（根目录均有 `KNOKAI_TAG.txt`）。清理后已运行 `verify_pc.py` 自检，**FAILS = 0**（成品 ISO 大小、`menu_host.exe` 哈希、BGM 音轨、内置 uosc mpv 均完好）。
+2. **GitHub 源码归档仓库**：<https://github.com/wall214/knk-poster-wall>（public，`main` 分支，约 19MB）
+   - `pc_version/`：PC 版全部源码与 ISO 打包脚本；`tools/galgame-disc-pack`：打包工具脚本。
+   - `bdmv_pipeline/`：标准蓝光 BDMV/HDMV（FX 增强版）全部 Python 管线源码、菜单图与规格 JSON、构建与模拟验证报告。
+   - `docs/`：PC 版详细交接文档（与本文一致）与历史交接文档；`tests/`：自检与挂载验证脚本；`screenshots/`：FX 版 Kodi 实机截图。
+   - 本地离线备份：`F:\BD海报墙_空之境界\knk-poster-wall-github.zip` 即上述仓库内容压缩包。
+3. **交接压缩包（给下一班 AI）**：`F:\BD海报墙_空之境界\空之境界海报墙_交接包.zip`，内含本文档、`给下一班AI的说明.txt`、PC 源码、打包工具、自检脚本和 BDMV 管线源码备份。把这个 zip 传给下一班 AI 即可无缝接手。
+4. **常见操作速查**：
+   - 改前端或后端后一键编译并同步到盘暂存目录：`python "C:\Users\熊天宇\Doubao\chats\2026-12-28\new-chat\build_native.py"`（自动调 `csc` 编译 `MenuHost.cs` → 覆盖 `_tools\menu_host.exe` → 调 `deploy_final.py` 部署到 `F:\BD海报墙_空之境界\BD1` 和 `BD2`）。注意：部署到暂存目录后，若 ISO 已挂载需重打包 ISO 或同步挂载盘根目录文件（`menu_host.exe` 运行时锁定需先关菜单）。
+   - 重打两张纯 UDF ISO：用 PowerShell 运行 `F:\BD海报墙_空之境界\rebuild_iso_fixed.ps1`（若里面 Doubao 缓存路径失效，把脚本第 2 行 `$script` 改成 `F:\BD海报墙_空之境界\交接包工具\galgame-disc-pack\scripts\Build-Iso.ps1` 或仓库内 `tools/galgame-disc-pack/scripts/Build-Iso.ps1`）。
+   - 自检：PC 盘挂载后运行 `python verify_pc.py`（加 `--full` 校验两张 ISO 全量 SHA256）。
+   - 新 ISO 重打包前务必备份或先改输出文件名，避免 WorkBuddy 大文件回收站删除限制（`trash-failed`）导致脚本中断；挂载中的 ISO 须先 `Dismount-DiskImage` 卸载。
+
+---
+
 > 最新更新时间：2026-12-30 00:15（魔眼螺旋新纹章去准星化 + 跨电脑内置 uosc 播放器完备增强版，纯 UDF ISO 已重打包并挂载实测）。
 > 两张纯 UDF 2.50 ISO 已串行重打包完成，并在挂载盘实机测试全部通过。
 
@@ -135,14 +155,3 @@ player/mpv_uosc/           # 内置 mpv 回退时的 uosc 配置目录（mpv.con
   - 方向键快进生效、ESC 退出 mpv 后海报墙恢复且 BGM 自动恢复；另 `auto` 模式在同机仍正确走 `D:\mpv-lazy` 分支。
 - 注：测试时发现 Chromium 浏览器在菜单窗口被完全遮挡/最小化时会按自身节能策略暂停后台 `<video>` 解码（`currentTime` 暂时不动，窗口回到前台可见后自动恢复）。`test_home_video_bg` 若窗口被前序测试窗口遮挡会因此误判，单独前台运行测试正常（实测 `currentTime` 正常推进，`/api/health root` 正确）。
 
-
-
----
-
-## 附录：BDMV 主机版收尾与 FX 验证记录（2026-12-30 17:10 追加）
-
-- FX 版（选中放大圆碟 + PV 与透明 UI overlay 合成的菜单背景流）两张 ISO 构建完成，bdsim 与 5 组场景全过，挂载只读盘验证 FAILS=0：
-  - FX BD1：`19,967,180,800` 字节，SHA256 `4c19195f131df67535a4936d9a0fc6c1452c72bbe1e34389af7b900246a16387`
-  - FX BD2：`19,907,674,112` 字节，SHA256 `b4ac3f9ffb31e702ba82368199a45ef16b13feb7136352489008f06205e09155`
-- 根因备忘：OpenBDAuth 一旦设置 `m.background.video`，背景视频会整段替换静态 `background.image`，原菜单海报 PNG 不再显示。因此 UI 必须预先 overlay 到 `.264` 视频流中（见 `bdmv_pipeline/pipeline/make_ui_and_compose_bg.py`），不能只写 `background.image`。
-- 源码与菜单素材已归档到 GitHub（仓库说明见顶层 README），本地非 PC 版资源（含 `F:\空之境界_BDMV主机版`、Kodi 便携版与 Kodi 缓存）按用户要求清理，只保留 PC 海报墙版。
